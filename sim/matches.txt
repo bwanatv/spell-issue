@@ -1,0 +1,99 @@
+== Words to reach level 15 (median of 60), upgrades owned then, Ink left
+average  help skills  no matches       107 words  12 upgrades  468 Ink
+average  help skills  random bonuses    97 words  12 upgrades  853 Ink
+average  help skills  XP                93 words  12 upgrades  643 Ink
+average  help skills  Ink              103 words  12 upgrades 1079 Ink
+average  help skills  winning           98 words  12 upgrades  717 Ink
+average  help skills  betting           98 words  12 upgrades  723 Ink
+average  pay skills   no matches       111 words  12 upgrades 1264 Ink
+average  pay skills   random bonuses   100 words  12 upgrades 1494 Ink
+average  pay skills   XP                96 words  12 upgrades 1258 Ink
+average  pay skills   Ink              104 words  12 upgrades 1792 Ink
+average  pay skills   winning          100 words  12 upgrades 1400 Ink
+average  pay skills   betting          100 words  12 upgrades 1407 Ink
+weak     help skills  no matches       123 words  12 upgrades  548 Ink
+weak     help skills  random bonuses   110 words  12 upgrades  854 Ink
+weak     help skills  XP               106 words  12 upgrades  630 Ink
+weak     help skills  Ink              116 words  12 upgrades 1096 Ink
+weak     help skills  winning          110 words  12 upgrades  713 Ink
+weak     help skills  betting          111 words  12 upgrades  720 Ink
+weak     pay skills   no matches       148 words  12 upgrades 1072 Ink
+weak     pay skills   random bonuses   133 words  12 upgrades 1225 Ink
+weak     pay skills   XP               126 words  12 upgrades  968 Ink
+weak     pay skills   Ink              136 words  12 upgrades 1482 Ink
+weak     pay skills   winning          128 words  12 upgrades 1087 Ink
+weak     pay skills   betting          129 words  12 upgrades 1086 Ink
+
+== Per word at a fixed level, 400 matches each
+average  level 1   no skills  no matches      win 93.3%  XP 223  Ink 9.6  all five 70%  word 1 and 5: 95, 93%
+average  level 1   no skills  random bonuses  win 93.8%  XP 261  Ink 14.3  all five 71%  word 1 and 5: 94, 88%
+average  level 1   no skills  XP              win 92.4%  XP 273  Ink 12.4  all five 67%  word 1 and 5: 93, 89%
+average  level 1   no skills  Ink             win 93.2%  XP 244  Ink 15.8  all five 70%  word 1 and 5: 93, 89%
+average  level 1   no skills  winning         win 94.0%  XP 264  Ink 12.7  all five 73%  word 1 and 5: 94, 89%
+average  level 1   no skills  betting         win 93.5%  XP 261  Ink 12.6  all five 70%  word 1 and 5: 92, 88%
+average  level 8   lp+ks      no matches      win 97.7%  XP 257  Ink 9.9  all five 89%  word 1 and 5: 98, 99%
+average  level 8   lp+ks      random bonuses  win 97.5%  XP 285  Ink 15.1  all five 88%  word 1 and 5: 97, 96%
+average  level 8   lp+ks      XP              win 97.0%  XP 301  Ink 13.4  all five 86%  word 1 and 5: 97, 96%
+average  level 8   lp+ks      Ink             win 97.2%  XP 271  Ink 16.4  all five 86%  word 1 and 5: 98, 94%
+average  level 8   lp+ks      winning         win 97.3%  XP 284  Ink 13.4  all five 87%  word 1 and 5: 96, 96%
+average  level 8   lp+ks      betting         win 97.5%  XP 283  Ink 13.4  all five 88%  word 1 and 5: 97, 94%
+average  level 15  lp+sp+gt   no matches      win 96.5%  XP 285  Ink 9.8  all five 85%  word 1 and 5: 96, 97%
+average  level 15  lp+sp+gt   random bonuses  win 96.7%  XP 313  Ink 14.7  all five 85%  word 1 and 5: 97, 95%
+average  level 15  lp+sp+gt   XP              win 97.5%  XP 327  Ink 13.5  all five 89%  word 1 and 5: 97, 97%
+average  level 15  lp+sp+gt   Ink             win 96.7%  XP 295  Ink 16.4  all five 85%  word 1 and 5: 97, 95%
+average  level 15  lp+sp+gt   winning         win 97.8%  XP 312  Ink 13.5  all five 90%  word 1 and 5: 98, 96%
+average  level 15  lp+sp+gt   betting         win 96.7%  XP 307  Ink 13.3  all five 84%  word 1 and 5: 96, 94%
+average  level 15  pu+eb+hs   no matches      win 82.9%  XP 353  Ink 23.1  all five 39%  word 1 and 5: 82, 83%
+average  level 15  pu+eb+hs   random bonuses  win 84.9%  XP 376  Ink 26.6  all five 44%  word 1 and 5: 83, 83%
+average  level 15  pu+eb+hs   XP              win 85.5%  XP 391  Ink 25.3  all five 45%  word 1 and 5: 83, 82%
+average  level 15  pu+eb+hs   Ink             win 84.9%  XP 363  Ink 27.8  all five 43%  word 1 and 5: 82, 84%
+average  level 15  pu+eb+hs   winning         win 87.3%  XP 385  Ink 26.2  all five 53%  word 1 and 5: 85, 86%
+average  level 15  pu+eb+hs   betting         win 87.5%  XP 383  Ink 26.4  all five 49%  word 1 and 5: 87, 79%
+average  level 15  dn+pu+eb   no matches      win 63.0%  XP 446  Ink 29.5  all five 9%  word 1 and 5: 63, 65%
+average  level 15  dn+pu+eb   random bonuses  win 68.5%  XP 479  Ink 32.5  all five 16%  word 1 and 5: 67, 71%
+average  level 15  dn+pu+eb   XP              win 68.5%  XP 487  Ink 31.2  all five 15%  word 1 and 5: 62, 74%
+average  level 15  dn+pu+eb   Ink             win 71.3%  XP 485  Ink 34.9  all five 19%  word 1 and 5: 67, 77%
+average  level 15  dn+pu+eb   winning         win 72.7%  XP 509  Ink 33.4  all five 17%  word 1 and 5: 66, 70%
+average  level 15  dn+pu+eb   betting         win 72.3%  XP 502  Ink 33.1  all five 21%  word 1 and 5: 65, 69%
+average  level 15  ks+sp+jd   no matches      win 96.3%  XP 272  Ink 27.3  all five 83%  word 1 and 5: 98, 96%
+average  level 15  ks+sp+jd   random bonuses  win 96.0%  XP 298  Ink 30.8  all five 82%  word 1 and 5: 97, 92%
+average  level 15  ks+sp+jd   XP              win 95.5%  XP 310  Ink 28.8  all five 79%  word 1 and 5: 95, 92%
+average  level 15  ks+sp+jd   Ink             win 96.7%  XP 283  Ink 32.3  all five 84%  word 1 and 5: 97, 93%
+average  level 15  ks+sp+jd   winning         win 96.8%  XP 298  Ink 29.8  all five 84%  word 1 and 5: 95, 96%
+average  level 15  ks+sp+jd   betting         win 97.3%  XP 296  Ink 29.9  all five 87%  word 1 and 5: 97, 95%
+weak     level 1   no skills  no matches      win 69.6%  XP 167  Ink 8.2  all five 14%  word 1 and 5: 71, 72%
+weak     level 1   no skills  random bonuses  win 71.7%  XP 197  Ink 10.9  all five 15%  word 1 and 5: 68, 66%
+weak     level 1   no skills  XP              win 71.7%  XP 211  Ink 9.6  all five 20%  word 1 and 5: 70, 72%
+weak     level 1   no skills  Ink             win 72.3%  XP 187  Ink 12.4  all five 20%  word 1 and 5: 67, 65%
+weak     level 1   no skills  winning         win 74.2%  XP 206  Ink 9.8  all five 23%  word 1 and 5: 72, 68%
+weak     level 1   no skills  betting         win 75.3%  XP 206  Ink 9.9  all five 23%  word 1 and 5: 71, 68%
+weak     level 8   lp+ks      no matches      win 88.7%  XP 227  Ink 9.3  all five 56%  word 1 and 5: 89, 88%
+weak     level 8   lp+ks      random bonuses  win 87.0%  XP 251  Ink 12.8  all five 49%  word 1 and 5: 89, 82%
+weak     level 8   lp+ks      XP              win 88.0%  XP 264  Ink 11.7  all five 52%  word 1 and 5: 91, 84%
+weak     level 8   lp+ks      Ink             win 89.5%  XP 241  Ink 14.8  all five 56%  word 1 and 5: 88, 82%
+weak     level 8   lp+ks      winning         win 90.7%  XP 256  Ink 12.1  all five 61%  word 1 and 5: 89, 86%
+weak     level 8   lp+ks      betting         win 89.6%  XP 252  Ink 11.9  all five 56%  word 1 and 5: 90, 81%
+weak     level 15  lp+sp+gt   no matches      win 86.3%  XP 253  Ink 9.2  all five 49%  word 1 and 5: 87, 85%
+weak     level 15  lp+sp+gt   random bonuses  win 87.4%  XP 279  Ink 13.0  all five 52%  word 1 and 5: 85, 80%
+weak     level 15  lp+sp+gt   XP              win 86.5%  XP 288  Ink 11.4  all five 48%  word 1 and 5: 85, 78%
+weak     level 15  lp+sp+gt   Ink             win 87.5%  XP 263  Ink 14.5  all five 51%  word 1 and 5: 88, 79%
+weak     level 15  lp+sp+gt   winning         win 87.9%  XP 275  Ink 11.7  all five 54%  word 1 and 5: 85, 81%
+weak     level 15  lp+sp+gt   betting         win 88.3%  XP 275  Ink 11.8  all five 55%  word 1 and 5: 85, 82%
+weak     level 15  pu+eb+hs   no matches      win 58.6%  XP 254  Ink 16.3  all five 5%  word 1 and 5: 53, 59%
+weak     level 15  pu+eb+hs   random bonuses  win 61.2%  XP 274  Ink 18.5  all five 10%  word 1 and 5: 57, 58%
+weak     level 15  pu+eb+hs   XP              win 63.8%  XP 295  Ink 17.9  all five 12%  word 1 and 5: 59, 65%
+weak     level 15  pu+eb+hs   Ink             win 64.3%  XP 276  Ink 20.5  all five 13%  word 1 and 5: 60, 67%
+weak     level 15  pu+eb+hs   winning         win 64.5%  XP 285  Ink 18.2  all five 12%  word 1 and 5: 56, 60%
+weak     level 15  pu+eb+hs   betting         win 64.8%  XP 285  Ink 18.0  all five 10%  word 1 and 5: 55, 59%
+weak     level 15  dn+pu+eb   no matches      win 38.4%  XP 271  Ink 18.5  all five 2%  word 1 and 5: 38, 42%
+weak     level 15  dn+pu+eb   random bonuses  win 42.4%  XP 293  Ink 20.3  all five 2%  word 1 and 5: 39, 50%
+weak     level 15  dn+pu+eb   XP              win 40.4%  XP 283  Ink 18.4  all five 2%  word 1 and 5: 38, 48%
+weak     level 15  dn+pu+eb   Ink             win 43.8%  XP 298  Ink 22.3  all five 1%  word 1 and 5: 39, 51%
+weak     level 15  dn+pu+eb   winning         win 47.0%  XP 322  Ink 21.1  all five 2%  word 1 and 5: 40, 53%
+weak     level 15  dn+pu+eb   betting         win 47.6%  XP 324  Ink 21.2  all five 3%  word 1 and 5: 39, 53%
+weak     level 15  ks+sp+jd   no matches      win 82.4%  XP 227  Ink 24.4  all five 39%  word 1 and 5: 81, 86%
+weak     level 15  ks+sp+jd   random bonuses  win 83.7%  XP 254  Ink 27.1  all five 41%  word 1 and 5: 82, 78%
+weak     level 15  ks+sp+jd   XP              win 83.0%  XP 263  Ink 24.8  all five 38%  word 1 and 5: 82, 77%
+weak     level 15  ks+sp+jd   Ink             win 83.8%  XP 241  Ink 28.4  all five 42%  word 1 and 5: 81, 81%
+weak     level 15  ks+sp+jd   winning         win 84.5%  XP 253  Ink 25.9  all five 44%  word 1 and 5: 82, 77%
+weak     level 15  ks+sp+jd   betting         win 84.5%  XP 249  Ink 25.6  all five 40%  word 1 and 5: 82, 78%

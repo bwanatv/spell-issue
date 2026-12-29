@@ -1,0 +1,223 @@
+/* The themes sold for Ink. The free one, the spelling sheet, is style.css itself.
+   A theme is two lists of colors (light, dark), its lettering and tile shape, and at the end its layout.
+   The color lists also work on the small previews, so never write :root in front of only one of the two selectors. */
+@font-face { font-family: 'Cabin Sketch'; font-weight: 700; src: url(fonts/cabin-sketch-700-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Patrick Hand'; src: url(fonts/patrick-hand-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Architects Daughter'; src: url(fonts/architects-daughter-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Courier Prime'; font-weight: 400; src: url(fonts/courier-prime-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Courier Prime'; font-weight: 700; src: url(fonts/courier-prime-700-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 900; src: url(fonts/playfair-display-900-latin.woff2) format('woff2'); }
+@font-face { font-family: 'PT Serif'; font-weight: 400; src: url(fonts/pt-serif-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'PT Serif'; font-weight: 700; src: url(fonts/pt-serif-700-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Press Start 2P'; src: url(fonts/press-start-2p-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'VT323'; src: url(fonts/vt323-400-latin.woff2) format('woff2'); }
+
+/* ---------- Chalk Talk: a whiteboard, or a chalkboard in the dark ---------- */
+[data-look=chalk] {
+  --desk: #d9dee2; --paper: #fcfdfd; --rule: #dbe2e7; --line: #93a1ad; --margin: #93a1ad;
+  --text: #1d2430; --muted: #525d69;
+  --ink: #0077b6; --ink-text: #005f91; --ink-wash: #e3f2fa; --main: #1d2430; --main-over: #3a4454; --main-on: #ffffff;
+  --hit: #18794a; --hit-on: #ffffff; --hit-text: #126b3f; --hit-wash: #dff3e7; --near: #ffc42e; --near-on: #2a1d00; --no: #66717c; --no-text: #ffffff;
+  --key: #e2e8ec; --key-over: #cfd8de; --key-text: #1d2430;
+  --red: #b51b2a; --red-fill: #b51b2a; --pay: #8a2a86; --pay-wash: #f7e6f5; --gold: #d99a00;
+  --font: 'Patrick Hand', system-ui, sans-serif; --display: 'Cabin Sketch', 'Patrick Hand', sans-serif; --tile-font: 'Patrick Hand', sans-serif; --letter: .68; --adjust: .5;
+  --radius: 10px 7px 9px 6px; --gap: 7px; --row-gap: 8px; --stroke: 2px; --key-radius: 12px 8px 13px 9px;
+  --lift: 0 2px 4px #1d243026, 0 16px 34px -18px #1d243066;
+  --frame: #aab3ba;
+}
+[data-theme=dark][data-look=chalk], [data-theme=dark] [data-look=chalk] {
+  --desk: #15201c; --paper: #1f3d33; --rule: #355a4d; --line: #7c9f91; --margin: #7c9f91;
+  --text: #f4f2e6; --muted: #bfd0c5;
+  --ink: #8fc9ff; --ink-text: #afd8ff; --ink-wash: #2a4f43; --main: #f4f2e6; --main-over: #dcdac9; --main-on: #1f3d33;
+  --hit: #8fdb9c; --hit-on: #0f2e1b; --hit-text: #a5eab0; --hit-wash: #2b5a45; --near: #ffd866; --near-on: #2a1d00; --no: #15291f; --no-text: #b4c7bb;
+  --key: #3d6a5a; --key-over: #437462; --key-text: #f4f2e6;
+  --red: #ffb1aa; --red-fill: #a3302b; --pay: #f7c3ec; --pay-wash: #4b4354; --gold: #ffd866;
+  --lift: 0 2px 4px #0006, 0 16px 34px -18px #000c;
+  --frame: #7a5533;
+}
+
+/* ---------- Blueprint: graph paper, or white lines on blue in the dark ---------- */
+[data-look=plan] {
+  --desk: #d8e4ee; --paper: #fbfdff; --rule: #dde8f4; --line: #7d9cc0; --margin: #7d9cc0;
+  --text: #12355f; --muted: #46638a;
+  --ink: #1a74bd; --ink-text: #12598f; --ink-wash: #e5f0fa; --main: #12355f; --main-over: #1f4c82; --main-on: #ffffff;
+  --hit: #1c7748; --hit-on: #ffffff; --hit-text: #156a3d; --hit-wash: #dff2e8; --near: #f3b72f; --near-on: #2a1d00; --no: #5d7596; --no-text: #ffffff;
+  --key: #dfeaf5; --key-over: #cbdcee; --key-text: #12355f;
+  --red: #c0272d; --red-fill: #c0272d; --pay: #7f318c; --pay-wash: #f3e7f7; --gold: #d99a00;
+  --font: 'Architects Daughter', system-ui, sans-serif; --display: 'Architects Daughter', system-ui, sans-serif; --tile-font: var(--display); --letter: .56; --adjust: .52;
+  --radius: 0px; --gap: 8px; --row-gap: 8px; --stroke: 1.5px; --key-radius: 0px;
+  --lift: 0 1px 3px #12355f33, 0 14px 34px -18px #12355f66;
+}
+[data-theme=dark][data-look=plan], [data-theme=dark] [data-look=plan] {
+  --desk: #08244a; --paper: #0e3768; --rule: #1b4a82; --line: #83addf; --margin: #83addf;
+  --text: #eff6ff; --muted: #bcd3ef;
+  --ink: #7fd0ff; --ink-text: #b0e2ff; --ink-wash: #1a4a84; --main: #eff6ff; --main-over: #cfe2f8; --main-on: #0e3768;
+  --hit: #84e3a9; --hit-on: #07301a; --hit-text: #9bedba; --hit-wash: #1b5c66; --near: #ffd35c; --near-on: #2a1d00; --no: #08213f; --no-text: #b3cae6;
+  --key: #2c619e; --key-over: #3570b3; --key-text: #eff6ff;
+  --red: #ffb9b1; --red-fill: #a62b2b; --pay: #f3c6f8; --pay-wash: #3f4a86; --gold: #ffd35c;
+  --lift: 0 2px 4px #0005, 0 16px 34px -18px #000b;
+}
+
+/* ---------- Type Cast: a typed page, notes lying on the desk ---------- */
+[data-look=type] {
+  --desk: #ddd3c0; --paper: #fffdf6; --rule: #e3dbc9; --line: #a2968a; --margin: #a2968a;
+  --text: #2a2522; --muted: #5b5148;
+  --ink: #2a2522; --ink-text: #2a2522; --ink-wash: #f0e9d8; --main: #2a2522; --main-over: #4a413b; --main-on: #fffdf6;
+  --hit: #2c6b42; --hit-on: #ffffff; --hit-text: #245d38; --hit-wash: #e3eedd; --near: #e2ac34; --near-on: #241900; --no: #756b61; --no-text: #ffffff;
+  --key: #38312c; --key-over: #544a43; --key-text: #fdf8ea;
+  --red: #a81e1e; --red-fill: #a81e1e; --pay: #7c2d62; --pay-wash: #f3e3ea; --gold: #c98a00;
+  --font: 'Courier Prime', 'Courier New', monospace; --display: 'Courier Prime', 'Courier New', monospace; --tile-font: var(--display); --letter: .72; --adjust: .47;
+  --radius: 0px; --gap: 10px; --row-gap: 8px; --stroke: 2px; --key-radius: 25px;
+  --lift: 0 1px 2px #2a252233, 0 18px 34px -16px #2a252280;
+}
+[data-theme=dark][data-look=type], [data-theme=dark] [data-look=type] {
+  --desk: #12100e; --paper: #211e1b; --rule: #393430; --line: #7d7266; --margin: #7d7266;
+  --text: #f3ebdc; --muted: #bfb3a1;
+  --ink: #ecdfc4; --ink-text: #f3e6cb; --ink-wash: #35302a; --main: #ecdfc4; --main-over: #d1c3a6; --main-on: #211e1b;
+  --hit: #2f7a4a; --hit-on: #ffffff; --hit-text: #83cf9b; --hit-wash: #24392b; --near: #e2ac34; --near-on: #241900; --no: #37322d; --no-text: #c3b8a8;
+  --key: #5a5148; --key-over: #6b6156; --key-text: #fdf8ea;
+  --red: #ff938a; --red-fill: #9d2a25; --pay: #ecaed4; --pay-wash: #452c3b; --gold: #ffc53d;
+  --lift: 0 1px 2px #0006, 0 18px 34px -16px #000c;
+}
+
+/* ---------- Front Page: a newspaper with a crossword in the middle ---------- */
+[data-look=news] {
+  --desk: #dedacf; --paper: #f8f5ed; --rule: #c9c3b4; --line: #3a3732; --margin: #3a3732;
+  --text: #1a1917; --muted: #565149;
+  --ink: #1f4a8a; --ink-text: #1b3f75; --ink-wash: #e6e6e2; --main: #1a1917; --main-over: #3f3c37; --main-on: #f8f5ed;
+  --hit: #286445; --hit-on: #ffffff; --hit-text: #1f5a3a; --hit-wash: #dde9dc; --near: #e5b53f; --near-on: #221800; --no: #56524a; --no-text: #ffffff;
+  --key: #e2ddcf; --key-over: #d0cab8; --key-text: #1a1917;
+  --red: #a71d22; --red-fill: #a71d22; --pay: #752a68; --pay-wash: #efe0e8; --gold: #c98a00;
+  --font: 'PT Serif', Georgia, serif; --display: 'Playfair Display', Georgia, serif; --tile-font: var(--display); --letter: .56; --adjust: .5;
+  --radius: 0px; --gap: 0px; --row-gap: 0px; --stroke: 1px; --key-radius: 0px;
+  --lift: 0 1px 2px #1a191733, 0 14px 30px -18px #1a191780;
+}
+[data-theme=dark][data-look=news], [data-theme=dark] [data-look=news] {
+  --desk: #121211; --paper: #1f1e1c; --rule: #403d38; --line: #958e81; --margin: #6b665c;
+  --text: #f1ecdf; --muted: #bab3a4;
+  --ink: #88b1ee; --ink-text: #abc8f5; --ink-wash: #2f3138; --main: #f1ecdf; --main-over: #d3cdbd; --main-on: #1f1e1c;
+  --hit: #2f7a53; --hit-on: #ffffff; --hit-text: #86d0a5; --hit-wash: #24392e; --near: #e5b53f; --near-on: #221800; --no: #35332f; --no-text: #c2bbac;
+  --key: #625d54; --key-over: #706a60; --key-text: #f1ecdf;
+  --red: #ff9690; --red-fill: #a02a2a; --pay: #ebb0de; --pay-wash: #442f42; --gold: #ffc53d;
+  --lift: 0 1px 2px #0006, 0 14px 30px -18px #000c;
+}
+
+/* ---------- Insert Coin: a handheld screen, or an arcade cabinet in the dark ---------- */
+[data-look=coin] {
+  --desk: #c6c9cf; --paper: #d3dea6; --rule: #b4c282; --line: #5f7139; --margin: #5f7139;
+  --text: #1b2a11; --muted: #3d4d25;
+  --ink: #8a1f55; --ink-text: #741846; --ink-wash: #e2ebbd; --main: #8a1f55; --main-over: #6f1643; --main-on: #ffffff;
+  --hit: #1c5f2f; --hit-on: #ffffff; --hit-text: #18552a; --hit-wash: #bfd99a; --near: #f0b024; --near-on: #241900; --no: #5b6a40; --no-text: #ffffff;
+  --key: #b9c985; --key-over: #a6b770; --key-text: #1b2a11;
+  --red: #9c1420; --red-fill: #9c1420; --pay: #6d2376; --pay-wash: #dcc9c4; --gold: #a86400;
+  --font: 'VT323', monospace; --display: 'VT323', monospace; --tile-font: 'Press Start 2P', monospace; --letter: .44; --adjust: .5;
+  --radius: 0px; --gap: 6px; --row-gap: 8px; --stroke: 3px; --key-radius: 0px;
+  --lift: 0 2px 4px #0003, 0 16px 34px -18px #0008;
+}
+[data-theme=dark][data-look=coin], [data-theme=dark] [data-look=coin] {
+  --desk: #0b0b18; --paper: #000000; --rule: #22296b; --line: #4a63ff; --margin: #4a63ff;
+  --text: #ffffff; --muted: #b9c1f3;
+  --ink: #41e0ff; --ink-text: #7beaff; --ink-wash: #151b4f; --main: #ffe14d; --main-over: #e8c92c; --main-on: #15120a;
+  --hit: #35d07f; --hit-on: #04210f; --hit-text: #5fe39c; --hit-wash: #0d3a24; --near: #ffb52e; --near-on: #241900; --no: #2b2f52; --no-text: #ccd1f2;
+  --key: #26329a; --key-over: #3341bd; --key-text: #ffffff;
+  --red: #ff8090; --red-fill: #b3202f; --pay: #ffa9ee; --pay-wash: #45184a; --gold: #ffe14d;
+  --lift: 0 0 0 0 #0000;
+}
+
+/* ---------- Tiles and keys ----------
+   :root[data-look=x] for the game, .mini[data-look=x] for the preview: a bare [data-look=x] also reaches the other previews.
+   Never override the states: .live, .named, .gone. */
+:root[data-look=type] #board .row:not(.live) div:not(.hit, .near, .no) { box-shadow: inset 0 -3px 0 var(--line); }
+:root[data-look=type] #board .live div, .mini[data-look=type] b:not([class]) { box-shadow: inset 0 -4px 0 var(--ink); background: var(--ink-wash); }
+:root[data-look=news] #board .row :is(.hit, .near, .no), .mini[data-look=news] b[class] { box-shadow: inset 0 0 0 1px var(--paper); }
+:root[data-look=coin] :is(#board .row div, h1), .mini[data-look=coin] b { font-weight: 400; letter-spacing: 0; }
+:root:not([data-look=sheet]) #board .row::before { display: none; }
+:root[data-look=type] #keys button:not(.gone, .named), .mini[data-look=type] i { box-shadow: inset 0 0 0 2px #fdf8ea4d; }
+
+:root[data-look=coin], .mini[data-look=coin] { font-synthesis-weight: none; }
+:root[data-look=coin] .answer { font-size: 16px; }   /* the pixel letters shrink below 16px, and when bold */
+:root[data-look=coin] .answer strong { font-weight: 500; }
+:root[data-look=coin] :is(.question h3, .answer strong:not(.pay)) { color: var(--ink-text); }   /* no bold here, so color sets them apart */
+[data-look=type] #xp-text span { display: none; }   /* wide letters: no room for "to a star" */
+
+/* ---------- Lettering of the title ---------- */
+@media (min-width: 761px) { [data-look=chalk] h1 { font-size: 33px; } }
+:root[data-look=chalk] :is(h2, h3) { font-family: var(--font); }   /* the sketched letters are too rough when small */
+[data-look=news] h1 { letter-spacing: 0; }
+[data-look=coin] h1 { font: 400 19px/1.5 var(--tile-font); font-size-adjust: none; }
+
+/* wide letters, small screen */
+@media (max-width: 1100px) { :root[data-look=type] h1 { font-size: 22px; } :root[data-look=type] nav button { padding-inline: 9px; } :root[data-look=type] header { column-gap: 14px; } }
+@media (max-width: 760px) { :root[data-look=coin] h1 { font-size: 12px; } :root[data-look=type] h1 { font-size: 18px; } :root[data-look=type] nav button { padding-inline: 5px; font-size: 13px; } }
+@media (max-width: 960px) and (min-width: 761px) { :root[data-look=type] header { column-gap: 6px; } :root[data-look=type] h1 { font-size: 19px; } :root[data-look=type] nav button { padding-inline: 5px; font-size: 13px; } :root[data-look=chalk] h1 { font-size: 27px; } :root[data-look=coin] h1 { font-size: 15px; } }
+@media (max-width: 380px) { :root[data-look=type] h1 { font-size: 16px; } :root[data-look=type] nav button { padding-inline: 3px; } :root[data-look=coin] h1 { font-size: 11px; } }
+:root[data-look=plan] #xp-text span { display: none; }
+
+/* ---------- The previews: each a small copy of the layout below ---------- */
+.mini:not([data-look=sheet]) .mini-table { border: 0; }
+.mini[data-look=sheet] .mini-row::after { content: ''; position: absolute; inset: auto 0 -4px; height: 1px; background: var(--rule); }
+.mini[data-look=chalk] .mini-title { font-size: 21px; line-height: 1; }
+.mini[data-look=chalk] b { border-radius: 7px 5px 6px 4px; }
+.mini[data-look=chalk] i { border-radius: 6px 4px 7px 5px; }
+.mini:is([data-look=chalk], [data-look=plan]) .mini-notes { order: 2; }
+.mini[data-look=chalk] .mini-sheet { grid-template-columns: minmax(0, 1fr) 70px; border: 5px solid var(--frame); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.mini[data-look=plan] .mini-sheet { grid-template-columns: minmax(0, 1fr) 70px; border: 1.5px solid var(--line); border-bottom: 0; border-radius: 0; background: linear-gradient(var(--rule) 1px, #0000 1px) 0 -1px / 12px 12px, linear-gradient(90deg, var(--rule) 1px, #0000 1px) -1px 0 / 12px 12px, var(--paper); }
+.mini[data-look=plan] .mini-notes { align-self: end; margin: 0 8px 8px 0; padding: 9px 8px; background: var(--paper); border: 1.5px solid var(--line); }
+.mini[data-look=plan] .mini-row b:not([class]) { background: var(--paper); }
+.mini[data-look=type] .mini-sheet { background: none; box-shadow: none; }
+.mini[data-look=type] .mini-notes { padding-left: 0; }
+.mini[data-look=type] .mini-table { background: var(--paper); box-shadow: var(--lift); }
+.mini[data-look=news] { gap: 7px; }
+.mini[data-look=news] .mini-title { padding-bottom: 3px; font-size: 21px; font-weight: 900; line-height: 1.15; text-align: center; border-bottom: 3px double var(--line); }
+.mini:is([data-look=news], [data-look=coin]) .mini-sheet { grid-template-columns: 54px minmax(0, 1fr) 54px; border-radius: 0; }
+.mini:is([data-look=news], [data-look=coin]) .mini-table { border: solid var(--margin); border-width: 0 1px; }
+.mini:is([data-look=news], [data-look=coin]) :is(.mini-notes, .mini-facts) { padding: 13px 8px; }
+.mini:is([data-look=news], [data-look=coin]) .mini-facts { display: grid; grid-template-columns: 1fr; }
+.mini[data-look=coin] .mini-title { font: 400 12px/1.7 var(--tile-font); font-size-adjust: none; }
+.mini[data-look=coin] .mini-sheet { border: 3px solid var(--line); border-bottom: 0; }
+.mini[data-look=coin] .mini-notes span { border-radius: 0; }
+
+/* ---------- Layouts (one column on phones, like the free theme) ---------- */
+@media (min-width: 761px) {
+  /* Chalk Talk: a framed board, notes on the right */
+  :root[data-look=chalk] { --taller: 20px; }
+  :root[data-look=chalk] main { border: 10px solid var(--frame); border-radius: 10px; }
+  :root[data-look=chalk] #play { grid-template-columns: minmax(0, 1fr) 262px; }
+  :root[data-look=chalk] #side { order: 2; }
+  :root[data-look=chalk] #table { border: 0; }
+
+  /* Blueprint: a drawing with its title block in the lower right corner */
+  :root[data-look=plan] { --taller: 3px; }
+  :root[data-look=plan] main { border: 1.5px solid var(--line); border-radius: 0; }
+  :root[data-look=plan] #play { grid-template-columns: minmax(0, 1fr) 270px; background: linear-gradient(var(--rule) 1px, #0000 1px) 0 -1px / 24px 24px, linear-gradient(90deg, var(--rule) 1px, #0000 1px) -1px 0 / 24px 24px, var(--paper); }
+  :root[data-look=plan] #side { order: 2; align-self: end; margin: 0 20px 20px 0; padding: 18px; background: var(--paper); border: 1.5px solid var(--line); }
+  :root[data-look=plan] #table { border: 0; }
+  :root[data-look=plan] :is(#message:not(:empty), #twist, #panel, #match) { background: var(--paper); }
+  :root[data-look=plan] #match { padding: 2px 12px; }
+  :root[data-look=plan] #panel { padding-bottom: 16px; }
+
+  /* Type Cast: only the page is paper, the notes lie on the desk */
+  :root[data-look=type] #play { background: none; box-shadow: none; }
+  :root[data-look=type] #table { background: var(--paper); border: 0; box-shadow: var(--lift); }
+  :root[data-look=type] #side { --rule: var(--line); }
+}
+@media (min-width: 761px) and (min-height: 700px) {
+  /* Front Page: the name across the top */
+  :root[data-look=news] { --taller: 68px; }
+  :root[data-look=news] header { padding-top: 6px; row-gap: 6px; }
+  :root[data-look=news] h1 { flex: 1 0 100%; padding-bottom: 10px; font-size: 44px; line-height: 1.1; text-align: center; border-bottom: 4px double var(--line); }
+}
+@media (min-width: 1021px) {
+  /* Front Page and Insert Coin: three columns, the game in the middle */
+  :root:is([data-look=news], [data-look=coin]) #play { grid-template: "skills table facts" auto "using table boss" auto "using table bonuses" auto "none table quit" 1fr / 224px minmax(0, 1fr) 224px; }
+  :root:is([data-look=news], [data-look=coin]) #side { display: contents; }
+  :root:is([data-look=news], [data-look=coin]) #side > h2 { grid-area: skills; padding: 22px 20px 14px; }
+  :root:is([data-look=news], [data-look=coin]) #using { grid-area: 1 / 1 / 4 / 2; padding: 64px 20px 0; align-content: start; }
+  :root:is([data-look=news], [data-look=coin]) #table { grid-area: table; border: solid var(--margin); border-width: 0 var(--stroke); }
+  :root:is([data-look=news], [data-look=coin]) #facts { grid-area: facts; margin: 22px 20px 14px; padding: 0; border: 0; }
+  :root:is([data-look=news], [data-look=coin]) #boss { grid-area: boss; margin: 0 20px 14px; }
+  :root:is([data-look=news], [data-look=coin]) #bonuses { grid-area: bonuses; margin: 0 20px; }
+  :root:is([data-look=news], [data-look=coin]) #quit { grid-area: quit; place-self: start; margin: 14px 10px; }
+  :root[data-look=coin] { --taller: 6px; }
+  :root[data-look=coin] main { border: 4px solid var(--line); border-radius: 0; }
+}

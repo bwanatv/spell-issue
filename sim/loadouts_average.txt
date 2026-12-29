@@ -1,0 +1,57 @@
+
+==== average player: single skills (20000 rounds each, base then II)
+no skills            win 83.3%  rows 4.57  XP/round 231  Ink/round 9.0
+Key Sweep            win 88.5%  rows 4.42  XP/round 246  Ink/round 9.3
+Key Sweep II         win 90.8%  rows 4.34  XP/round 253  Ink/round 9.4
+Golden Spot          win 83.6%  rows 4.58  XP/round 240  Ink/round 9.0
+Golden Spot II       win 83.7%  rows 4.57  XP/round 249  Ink/round 9.0
+Word Scan            win 88.5%  rows 4.26  XP/round 248  Ink/round 9.3
+Word Scan II         win 91.5%  rows 4.07  XP/round 260  Ink/round 9.5
+Lucky Peek           win 89.2%  rows 4.36  XP/round 242  Ink/round 9.4
+Lucky Peek II        win 91.2%  rows 4.05  XP/round 250  Ink/round 9.5
+Free Miss            win 87.4%  rows 4.40  XP/round 244  Ink/round 9.2
+Free Miss II         win 87.4%  rows 4.36  XP/round 244  Ink/round 9.2
+Tip-Off              win 88.5%  rows 4.20  XP/round 250  Ink/round 9.3
+Early Bird           win 83.3%  rows 4.57  XP/round 231  Ink/round 10.4
+Early Bird II        win 83.3%  rows 4.57  XP/round 231  Ink/round 12.8
+Green Thumb          win 83.3%  rows 4.57  XP/round 257  Ink/round 9.0
+Hot Streak           win 83.3%  rows 4.57  XP/round 231  Ink/round 14.0
+Hot Streak II        win 83.3%  rows 4.57  XP/round 231  Ink/round 15.4
+Snowplow             win 91.3%  rows 4.49  XP/round 252  Ink/round 9.5
+Snowplow II          win 93.4%  rows 4.40  XP/round 259  Ink/round 9.6
+Junk Dealer          win 83.3%  rows 4.57  XP/round 231  Ink/round 9.0
+Junk Dealer II       win 83.3%  rows 4.57  XP/round 231  Ink/round 9.0
+Purist               win 83.3%  rows 4.57  XP/round 293  Ink/round 13.2
+Purist II            win 83.3%  rows 4.57  XP/round 355  Ink/round 17.3
+Last Chance          win 88.9%  rows 4.73  XP/round 238  Ink/round 9.1
+Last Chance II       win 92.0%  rows 4.80  XP/round 243  Ink/round 9.1
+Double or Nothing    win 64.7%  rows 4.16  XP/round 264  Ink/round 13.6
+Double or Nothing II win 64.7%  rows 4.16  XP/round 361  Ink/round 20.1
+Three Words rule blocked 40.4% of attempted skill effects (single-skill runs)
+
+==== average player: all 329 loadouts, all upgraded (1000 rounds screen, best 8 re-run at 10000)
+best by win:
+  Early Bird + Snowplow + Last Chance                win 97.9%  rows 4.54  XP/round 264  Ink/round 14.6
+  Green Thumb + Snowplow + Last Chance               win 97.9%  rows 4.54  XP/round 290  Ink/round 9.6
+  Hot Streak + Snowplow + Last Chance                win 97.9%  rows 4.54  XP/round 264  Ink/round 23.6
+  Snowplow + Junk Dealer + Last Chance               win 97.9%  rows 4.54  XP/round 264  Ink/round 21.7
+best by xp:
+  Word Scan + Tip-Off + Double or Nothing            win 87.9%  rows 3.38  XP/round 505  Ink/round 26.6
+  Word Scan + Lucky Peek + Double or Nothing         win 88.3%  rows 3.47  XP/round 499  Ink/round 26.7
+  Word Scan + Snowplow + Double or Nothing           win 87.5%  rows 3.73  XP/round 496  Ink/round 26.5
+  Key Sweep + Word Scan + Double or Nothing          win 86.9%  rows 3.60  XP/round 495  Ink/round 26.3
+best by ink:
+  Snowplow + Junk Dealer + Double or Nothing         win 79.3%  rows 4.10  XP/round 444  Ink/round 33.2
+  Hot Streak + Snowplow + Junk Dealer                win 92.8%  rows 4.40  XP/round 257  Ink/round 31.6
+  Early Bird + Purist + Double or Nothing            win 65.0%  rows 4.14  XP/round 461  Ink/round 30.6
+  Lucky Peek + Early Bird + Double or Nothing        win 80.4%  rows 3.77  XP/round 448  Ink/round 30.5
+example builds (II):
+  Key Sweep + Snowplow + Junk Dealer                 win 96.2%  rows 4.12  XP/round 271  Ink/round 27.1
+  Purist + Double or Nothing + Early Bird            win 65.0%  rows 4.14  XP/round 461  Ink/round 30.6
+  Golden Spot + Green Thumb + Purist                 win 83.0%  rows 4.59  XP/round 399  Ink/round 17.3
+  Lucky Peek + Last Chance + Hot Streak              win 96.0%  rows 4.20  XP/round 256  Ink/round 22.1
+typical loadouts, base (no upgrades):
+  Key Sweep                                          win 89.1%  rows 4.44  XP/round 247  Ink/round 9.3
+  Key Sweep + Golden Spot + Word Scan                win 92.5%  rows 4.10  XP/round 274  Ink/round 9.5
+  Lucky Peek + Key Sweep + Golden Spot               win 92.1%  rows 4.27  XP/round 263  Ink/round 9.5
+  Key Sweep + Snowplow + Junk Dealer                 win 93.8%  rows 4.31  XP/round 261  Ink/round 18.1

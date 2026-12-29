@@ -1,0 +1,12 @@
+
+== Words: 396 easy, 396 tricky, 394 hard, 7450 other accepted words
+average  from level  1 | no skills win 93.9%  rows 4.37  XP/round 225  Ink/round 9.6 | Lucky Peek II + Word Scan II win 99.3%  rows 3.40  XP/round 247  Ink/round 10.0
+average  from level  4 | no skills win 91.6%  rows 4.45  XP/round 227  Ink/round 9.5 | Lucky Peek II + Word Scan II win 98.6%  rows 3.45  XP/round 254  Ink/round 9.9
+average  from level  8 | no skills win 88.6%  rows 4.49  XP/round 230  Ink/round 9.3 | Lucky Peek II + Word Scan II win 97.4%  rows 3.50  XP/round 261  Ink/round 9.8
+average  from level 12 | no skills win 85.7%  rows 4.55  XP/round 230  Ink/round 9.1 | Lucky Peek II + Word Scan II win 96.3%  rows 3.59  XP/round 265  Ink/round 9.8
+average  from level 15 | no skills win 83.5%  rows 4.57  XP/round 231  Ink/round 9.0 | Lucky Peek II + Word Scan II win 95.1%  rows 3.64  XP/round 268  Ink/round 9.7
+weak     from level  1 | no skills win 67.7%  rows 4.88  XP/round 162  Ink/round 8.1 | Lucky Peek II + Word Scan II win 94.2%  rows 4.00  XP/round 224  Ink/round 9.7
+weak     from level  4 | no skills win 65.1%  rows 4.88  XP/round 163  Ink/round 7.9 | Lucky Peek II + Word Scan II win 92.0%  rows 4.03  XP/round 228  Ink/round 9.5
+weak     from level  8 | no skills win 61.1%  rows 4.91  XP/round 161  Ink/round 7.7 | Lucky Peek II + Word Scan II win 89.5%  rows 4.07  XP/round 231  Ink/round 9.4
+weak     from level 12 | no skills win 57.0%  rows 4.94  XP/round 157  Ink/round 7.4 | Lucky Peek II + Word Scan II win 87.2%  rows 4.05  XP/round 234  Ink/round 9.2
+weak     from level 15 | no skills win 53.6%  rows 4.96  XP/round 154  Ink/round 7.2 | Lucky Peek II + Word Scan II win 85.2%  rows 4.13  XP/round 234  Ink/round 9.1

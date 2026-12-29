@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- The picture Discord and others show with a link. After a change: open it at 1200 x 630 and save it as art/preview.png -->
+<html lang="en" data-look="sheet"><head><meta charset="utf-8"><title>Spell Issue, link picture</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; display: block; background: var(--paper) repeating-linear-gradient(transparent 0 103px, var(--rule) 103px 105px); }
+  body::before { content: ''; position: absolute; left: 340px; top: 0; bottom: 0; width: 4px; background: var(--margin); }
+  img { position: absolute; }
+  .ink { left: 34px; top: 176px; width: 278px; }
+  .crown { right: 44px; top: 42px; width: 130px; rotate: 10deg; }
+  h1 { position: absolute; left: 392px; top: 46px; font-size: 98px; line-height: 1.15; }
+  .wrong { text-decoration-thickness: 7px; text-underline-offset: 12px; }
+  .row { position: absolute; left: 396px; display: flex; gap: 14px; }
+  .row b { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 14px; font: 800 66px/1 var(--font); }
+  .hit { background: var(--hit); color: var(--hit-on); } .no { background: var(--no); color: var(--no-text); }
+  p { position: absolute; left: 396px; bottom: 44px; font-size: 33px; font-weight: 600; background: var(--paper); padding-right: 12px; }
+  small { position: absolute; left: 34px; bottom: 22px; font-size: 17px; color: var(--muted); background: var(--paper); }
+</style></head><body>
+<img class="ink" src="../happy.webp" alt=""><img class="crown" src="../crown.webp" alt="">
+<h1>Spell <span class="wrong">Issue</span></h1>
+<div class="row" style="top:232px"><b class="hit">S</b><b class="no">K</b><b class="no">I</b><b class="hit">L</b><b class="hit">L</b></div>
+<div class="row" style="top:362px"><b class="hit">S</b><b class="hit">P</b><b class="hit">E</b><b class="hit">L</b><b class="hit">L</b></div>
+<p>Guess words. Buy skills. Beat the boss.</p>
+<small>Art made with Kling AI</small>
+</body></html>

@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.pem
+*.key
+token.json
+*_token.json
+client_secret*.json
+credentials*.json
+*.log
+.DS_Store
+Thumbs.db

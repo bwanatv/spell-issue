@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e4ebf8">
+<title>Spell Issue</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C11 10 6 14 6 20a10 10 0 0 0 20 0C26 14 21 10 16 2z' fill='%233D75F5'/%3E%3C/svg%3E">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="themes.css">
+</head>
+<body>
+<header>
+  <h1>Spell <span class="wrong">Issue<b id="issue" hidden></b></span></h1>
+  <nav aria-label="Screens">
+    <button id="tab-play" type="button">Play</button>
+    <button id="tab-skills" type="button">Skills</button>
+    <button id="tab-themes" type="button">Themes</button>
+    <button id="tab-goals" type="button">Goals</button>
+  </nav>
+  <div id="standing">
+    <div id="level"></div>
+    <div id="xp"><div id="xp-bar"><i></i></div><span id="xp-text"></span></div>
+    <div id="ink" title="Ink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.500 8 5 11 5 15.500a7 7 0 0 0 14 0C19 11 15.500 8 12 2z"/></svg><b id="ink-count"></b><span class="sr"> Ink</span></div>
+  </div>
+  <button id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+  <button id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
+</header>
+<div id="trying" role="status" hidden></div>
+
+<main id="play">
+  <aside id="side">
+    <h2>In use</h2>
+    <ul id="using"></ul>
+    <section id="boss"></section>
+    <section id="bonuses"><h2>Bonuses</h2><ul></ul></section>
+    <dl id="facts"></dl>
+    <button id="quit" type="button" class="quiet"></button>
+  </aside>
+  <section id="table">
+    <div id="match"><strong></strong><ol class="strip" aria-hidden="true"></ol><button id="how" type="button" aria-haspopup="dialog">How to play</button></div>
+    <p id="twist" hidden></p>
+    <div id="board" role="img"></div>
+    <p id="message" role="status"></p>
+    <p id="spoken" class="sr" role="status"></p>
+    <div id="keys"></div>
+    <div id="panel" hidden></div>
+  </section>
+</main>
+
+<main id="skills" hidden>
+  <section>
+    <h2>Your 3 skills</h2>
+    <p id="slots-note"></p>
+    <ul id="slots"></ul>
+  </section>
+  <div id="shop">
+    <section>
+      <h2>Help skills</h2>
+      <p class="about">Make the word easier to find.</p>
+      <ul id="shop-help"></ul>
+    </section>
+    <section>
+      <h2>Pay skills</h2>
+      <p class="about">Earn you more XP or Ink.</p>
+      <ul id="shop-pay"></ul>
+    </section>
+  </div>
+  <section id="to-reissue">
+    <h2>Reissue</h2>
+    <p class="about"></p>
+    <button id="open-reissue" type="button"></button>
+  </section>
+  <section id="keeping">
+    <h2>Your progress</h2>
+    <p class="about">Your progress is kept in this browser only. A backup file moves it to another browser, device or address.</p>
+    <div class="buttons"><button id="backup" type="button" class="second">Save a backup</button><button id="load" type="button" class="second">Load a backup</button></div>
+    <input id="load-file" type="file" hidden>
+    <p id="told" role="status"></p>
+    <div id="confirm" hidden>
+      <p id="in-file"></p>
+      <p id="replaces"></p>
+      <div class="buttons"><button id="replace" type="button" class="main">Replace my game</button><button id="keep-mine" type="button" class="second">Keep my game</button></div>
+    </div>
+    <div id="earlier" hidden><h3>Earlier games</h3></div>
+  </section>
+  <footer>
+    <button id="restart" type="button" class="quiet"></button>
+  </footer>
+</main>
+
+<main id="reissue" hidden>
+  <h2 tabindex="-1"></h2>
+  <p class="about"></p>
+  <div id="edition">
+    <section>
+      <h3 id="perk-title"></h3>
+      <ul id="perks"></ul>
+      <div id="keepsake"></div>
+    </section>
+    <section>
+      <h3>You need</h3>
+      <ul id="needs"></ul>
+      <h3>Harder with each issue</h3>
+      <ol id="issue-rules"></ol>
+      <p class="about"><b>Starts over:</b> level, XP, Ink, skills and upgrades, and the match in play ends.<br><b>Stays:</b> themes, stars, goals, records and your perks.</p>
+    </section>
+  </div>
+  <div class="buttons"><button id="publish" type="button" class="main"></button><button id="not-yet" type="button" class="second">Back to Skills</button><small id="publish-why"></small></div>
+</main>
+
+<main id="themes" hidden>
+  <h2>Themes</h2>
+  <p class="about">Only for the look: they change nothing in the game. Each has a light and a dark version. Yours to keep, also when you start over.</p>
+  <ul id="looks"></ul>
+</main>
+
+<main id="goals" hidden>
+  <section id="aims">
+    <h2>Goals</h2>
+    <p class="about">Things to try, just for fun: they pay no XP or Ink.</p>
+    <div id="aim-groups"></div>
+  </section>
+  <section id="records">
+    <h2>Records</h2>
+    <dl id="figures"></dl>
+    <h3>Guesses per solve</h3>
+    <ol id="spread"></ol>
+    <h3>Bosses beaten</h3>
+    <ul id="beaten"></ul>
+    <p class="about">Goals and records stay when you start over.</p>
+  </section>
+</main>
+
+<main id="updated" hidden>
+  <div role="alert">
+    <h2>The game was updated</h2>
+    <p>This page is an older version. It has stopped, so your saved game stays as it is.</p>
+  </div>
+  <button id="reload" type="button" class="main">Reload</button>
+</main>
+
+<p id="version">Version 0.1</p>
+
+<dialog id="help" aria-labelledby="help-title">
+  <div id="help-top">
+    <h2 id="help-title" tabindex="-1" autofocus>How to play</h2><small id="credit">Art made with Kling&nbsp;AI</small>
+    <button id="help-close" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button>
+  </div>
+  <div id="help-rows"></div>
+</dialog>
+
+<p id="unsaved" role="alert" hidden>This browser blocks saving, so your progress goes away when the page closes.</p>
+<script src="words.js"></script>
+<script src="guesses.js"></script>
+<script src="rules.js"></script>
+<script src="records.js"></script>
+<script src="match.js"></script>
+<script src="reissue.js"></script>
+<script src="save.js"></script>
+<script src="sound.js"></script>
+<script src="confetti.js"></script>
+<script src="app.js"></script>
+<script src="help.js"></script>
+</body>
+</html>

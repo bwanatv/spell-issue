@@ -1,0 +1,216 @@
+
+== Careers: average player, loadout "nothing", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           2                2                50/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           5                3                80/80       100.0%   100.0%   100.0%
+  4 Word Scan             30          10                5              124/120       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          16                6              194/190       100.0%   100.0%   100.0%
+  6 Free Miss             40          24                8              264/254       100.0%   100.0%   100.0%
+  7 Tip-Off               40          32                8              348/338       100.0%   100.0%   100.0%
+  8 Early Bird            40          42               10              440/428       100.0%   100.0%   100.0%
+  9 Green Thumb           40          52               10              538/526       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          64               12              638/626       100.0%   100.0%   100.0%
+ 11 Snowplow              60          75               11              764/750       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          87               12              878/862       100.0%   100.0%   100.0%
+ 13 Purist                80         100               13            1018/1002       100.0%   100.0%   100.0%
+ 14 Last Chance           60         114               14            1124/1106       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         129               15            1282/1264       100.0%   100.0%   100.0%
+round of MAX med 129 p90 135; all 14 owned at round med 129; Ink left then med 1202; upgrades med 0
+
+== Careers: average player, loadout "typical", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           2                2                50/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           5                3                80/80       100.0%   100.0%   100.0%
+  4 Word Scan             30           9                4              120/120       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          15                6              184/180       100.0%   100.0%   100.0%
+  6 Free Miss             40          21                6              250/240       100.0%   100.0%   100.0%
+  7 Tip-Off               40          29                8              330/320       100.0%   100.0%   100.0%
+  8 Early Bird            40          38                9              414/404       100.0%   100.0%   100.0%
+  9 Green Thumb           40          48               10              504/492       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          57                9              596/582       100.0%   100.0%   100.0%
+ 11 Snowplow              60          67               10              710/698       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          77               10              812/798       100.0%   100.0%   100.0%
+ 13 Purist                80          88               11              940/926       100.0%   100.0%   100.0%
+ 14 Last Chance           60         100               12            1032/1018       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         113               13            1176/1162       100.0%   100.0%   100.0%
+round of MAX med 113 p90 116; all 14 owned at round med 113; Ink left then med 1096; upgrades med 0
+
+== Careers: average player, loadout "typical", buys upgrades when allowed (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           2                2                50/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           5                3                50/50       100.0%   100.0%   100.0%
+  4 Word Scan             30           9                4                60/58       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          14                5                90/80       100.0%   100.0%   100.0%
+  6 Free Miss             40          20                6              110/100       100.0%   100.0%   100.0%
+  7 Tip-Off               40          28                8              140/130       100.0%   100.0%   100.0%
+  8 Early Bird            40          36                8              220/210       100.0%   100.0%   100.0%
+  9 Green Thumb           40          44                8              264/254       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          53                9              354/344       100.0%   100.0%   100.0%
+ 11 Snowplow              60          63               10              430/418       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          73               10              470/458       100.0%   100.0%   100.0%
+ 13 Purist                80          84               11              536/524       100.0%   100.0%   100.0%
+ 14 Last Chance           60          96               12              548/534       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         108               12              632/616       100.0%   100.0%   100.0%
+round of MAX med 108 p90 111; all 14 owned at round med 108; Ink left then med 472; upgrades med 12
+
+== Careers: average player, loadout "income", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           2                2                50/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           5                3                80/80       100.0%   100.0%   100.0%
+  4 Word Scan             30           9                4              120/120       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          15                6              188/180       100.0%   100.0%   100.0%
+  6 Free Miss             40          22                7              254/244       100.0%   100.0%   100.0%
+  7 Tip-Off               40          30                8              332/324       100.0%   100.0%   100.0%
+  8 Early Bird            40          39                9              418/408       100.0%   100.0%   100.0%
+  9 Green Thumb           40          49               10              530/512       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          58                9              634/612       100.0%   100.0%   100.0%
+ 11 Snowplow              60          68               10              810/778       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          79               11              996/954       100.0%   100.0%   100.0%
+ 13 Purist                80          91               12            1204/1156       100.0%   100.0%   100.0%
+ 14 Last Chance           60         102               11            1410/1354       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         114               12            1675/1612       100.0%   100.0%   100.0%
+round of MAX med 114 p90 118; all 14 owned at round med 114; Ink left then med 1595; upgrades med 0
+
+== Careers: average player, loadout "xpfirst", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           2                2                50/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           5                3                80/80       100.0%   100.0%   100.0%
+  4 Word Scan             30           9                4              120/120       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          15                6              190/180       100.0%   100.0%   100.0%
+  6 Free Miss             40          23                8              258/250       100.0%   100.0%   100.0%
+  7 Tip-Off               40          31                8              338/328       100.0%   100.0%   100.0%
+  8 Early Bird            40          41               10              426/414       100.0%   100.0%   100.0%
+  9 Green Thumb           40          51               10              520/506       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          60                9              610/594       100.0%   100.0%   100.0%
+ 11 Snowplow              60          70               10              720/704       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          81               11              820/802       100.0%   100.0%   100.0%
+ 13 Purist                80          92               11              942/926       100.0%   100.0%   100.0%
+ 14 Last Chance           60         102               10            1055/1038       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         112               10            1217/1200       100.0%   100.0%   100.0%
+round of MAX med 112 p90 117; all 14 owned at round med 112; Ink left then med 1137; upgrades med 0
+
+== Careers: average player, loadout "random", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           2                2                50/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           5                3                80/80       100.0%   100.0%   100.0%
+  4 Word Scan             30           9                4              120/120       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          15                6              184/180       100.0%   100.0%   100.0%
+  6 Free Miss             40          21                6              250/240       100.0%   100.0%   100.0%
+  7 Tip-Off               40          29                8              324/320       100.0%   100.0%   100.0%
+  8 Early Bird            40          38                9              410/400       100.0%   100.0%   100.0%
+  9 Green Thumb           40          47                9              512/498       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          57               10              614/598       100.0%   100.0%   100.0%
+ 11 Snowplow              60          67               10              740/720       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          77               10              852/832       100.0%   100.0%   100.0%
+ 13 Purist                80          89               12              998/974       100.0%   100.0%   100.0%
+ 14 Last Chance           60         101               12            1108/1081       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         115               14            1271/1241       100.0%   100.0%   100.0%
+round of MAX med 115 p90 118; all 14 owned at round med 115; Ink left then med 1191; upgrades med 0
+
+== Careers: weak player, loadout "nothing", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           3                3                54/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           7                4                88/80       100.0%   100.0%   100.0%
+  4 Word Scan             30          13                6              140/128       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          22                9              218/206       100.0%   100.0%   100.0%
+  6 Free Miss             40          33               11              300/284       100.0%   100.0%   100.0%
+  7 Tip-Off               40          45               12              398/382       100.0%   100.0%   100.0%
+  8 Early Bird            40          59               14              504/486       100.0%   100.0%   100.0%
+  9 Green Thumb           40          74               15              622/598       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          90               16              740/716       100.0%   100.0%   100.0%
+ 11 Snowplow              60         105               15              884/856       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60         123               18             1018/986       100.0%   100.0%   100.0%
+ 13 Purist                80         142               19            1180/1144       100.0%   100.0%   100.0%
+ 14 Last Chance           60         163               21            1312/1272       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         185               22            1498/1454       100.0%   100.0%   100.0%
+round of MAX med 185 p90 198; all 14 owned at round med 185; Ink left then med 1418; upgrades med 0
+
+== Careers: weak player, loadout "typical", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           3                3                54/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           7                4                88/80       100.0%   100.0%   100.0%
+  4 Word Scan             30          12                5              134/124       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          19                7              204/192       100.0%   100.0%   100.0%
+  6 Free Miss             40          27                8              278/266       100.0%   100.0%   100.0%
+  7 Tip-Off               40          37               10              364/350       100.0%   100.0%   100.0%
+  8 Early Bird            40          48               11              460/444       100.0%   100.0%   100.0%
+  9 Green Thumb           40          59               11              560/542       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          71               12              662/640       100.0%   100.0%   100.0%
+ 11 Snowplow              60          83               12              784/762       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          96               13              896/872       100.0%   100.0%   100.0%
+ 13 Purist                80         109               13            1032/1008       100.0%   100.0%   100.0%
+ 14 Last Chance           60         124               15            1136/1110       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         140               16            1290/1264       100.0%   100.0%   100.0%
+round of MAX med 140 p90 148; all 14 owned at round med 140; Ink left then med 1210; upgrades med 0
+
+== Careers: weak player, loadout "typical", buys upgrades when allowed (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           3                3                54/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           7                4                58/50       100.0%   100.0%   100.0%
+  4 Word Scan             30          12                5                72/64       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          17                5               106/94       100.0%   100.0%   100.0%
+  6 Free Miss             40          25                8              134/120       100.0%   100.0%   100.0%
+  7 Tip-Off               40          34                9              174/158       100.0%   100.0%   100.0%
+  8 Early Bird            40          43                9              260/242       100.0%   100.0%   100.0%
+  9 Green Thumb           40          53               10              312/296       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          64               11              410/392       100.0%   100.0%   100.0%
+ 11 Snowplow              60          75               11              490/470       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          87               12              538/516       100.0%   100.0%   100.0%
+ 13 Purist                80         100               13              612/590       100.0%   100.0%   100.0%
+ 14 Last Chance           60         113               13              632/608       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         127               14              724/702       100.0%   100.0%   100.0%
+round of MAX med 127 p90 133; all 14 owned at round med 127; Ink left then med 564; upgrades med 12
+
+== Careers: weak player, loadout "income", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           3                3                54/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           7                4                88/80       100.0%   100.0%   100.0%
+  4 Word Scan             30          12                5              136/124       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          20                8              206/196       100.0%   100.0%   100.0%
+  6 Free Miss             40          29                9              284/270       100.0%   100.0%   100.0%
+  7 Tip-Off               40          40               11              374/356       100.0%   100.0%   100.0%
+  8 Early Bird            40          52               12              472/450       100.0%   100.0%   100.0%
+  9 Green Thumb           40          65               13              588/566       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          78               13              694/668       100.0%   100.0%   100.0%
+ 11 Snowplow              60          91               13              846/816       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60         106               15              996/962       100.0%   100.0%   100.0%
+ 13 Purist                80         123               17            1170/1132       100.0%   100.0%   100.0%
+ 14 Last Chance           60         140               17            1348/1307       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         157               17            1582/1539       100.0%   100.0%   100.0%
+round of MAX med 157 p90 167; all 14 owned at round med 157; Ink left then med 1502; upgrades med 0
+
+== Careers: weak player, loadout "xpfirst", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           3                3                54/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           7                4                88/84       100.0%   100.0%   100.0%
+  4 Word Scan             30          13                6              138/128       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          22                9              214/200       100.0%   100.0%   100.0%
+  6 Free Miss             40          32               10              294/278       100.0%   100.0%   100.0%
+  7 Tip-Off               40          44               12              388/368       100.0%   100.0%   100.0%
+  8 Early Bird            40          57               13              490/472       100.0%   100.0%   100.0%
+  9 Green Thumb           40          72               15              600/578       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          85               13              702/678       100.0%   100.0%   100.0%
+ 11 Snowplow              60          98               13              826/800       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60         113               15              938/908       100.0%   100.0%   100.0%
+ 13 Purist                80         129               16            1074/1044       100.0%   100.0%   100.0%
+ 14 Last Chance           60         143               14            1196/1164       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         158               15            1373/1339       100.0%   100.0%   100.0%
+round of MAX med 158 p90 170; all 14 owned at round med 158; Ink left then med 1293; upgrades med 0
+
+== Careers: weak player, loadout "random", no upgrades (300 careers)
+lvl skill              price  round(med)  rounds-in-level  ink@unlock(med/p10)  buy-at-once  within1  within2
+  2 Key Sweep             30           3                3                54/50       100.0%   100.0%   100.0%
+  3 Golden Spot           30           7                4                88/80       100.0%   100.0%   100.0%
+  4 Word Scan             30          12                5              132/124       100.0%   100.0%   100.0%
+  5 Lucky Peek            40          19                7              202/194       100.0%   100.0%   100.0%
+  6 Free Miss             40          27                8              276/264       100.0%   100.0%   100.0%
+  7 Tip-Off               40          37               10              362/348       100.0%   100.0%   100.0%
+  8 Early Bird            40          47               10              454/438       100.0%   100.0%   100.0%
+  9 Green Thumb           40          59               12              562/546       100.0%   100.0%   100.0%
+ 10 Hot Streak            40          71               12              668/648       100.0%   100.0%   100.0%
+ 11 Snowplow              60          84               13              804/776       100.0%   100.0%   100.0%
+ 12 Junk Dealer           60          97               13              924/896       100.0%   100.0%   100.0%
+ 13 Purist                80         113               16            1076/1044       100.0%   100.0%   100.0%
+ 14 Last Chance           60         128               15            1200/1164       100.0%   100.0%   100.0%
+ 15 Double or Nothing     80         146               18            1374/1337       100.0%   100.0%   100.0%
+round of MAX med 146 p90 153; all 14 owned at round med 146; Ink left then med 1294; upgrades med 0

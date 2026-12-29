@@ -321,6 +321,36 @@ button:disabled .price svg { fill: var(--muted); }
 #trying { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 12px; width: min(1080px, 100%); margin: 0 auto 10px; padding: 0 16px; font-weight: 600; }
 #trying:not([hidden]) ~ #play { --bar: 48px; }
 #trying button { padding: 6px 14px; }
+/* Theater mode: only the rows and the keyboard, and the button that brings the rest back. theme.js puts .theater on the page.
+   The rule of a boss word and the messages stay: without them a refused guess makes no sense. */
+#theater { position: absolute; left: 8px; top: 11px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; font-size: 14px; color: var(--muted); box-shadow: inset 0 0 0 2px var(--rule); }
+#theater svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { #theater:hover { color: var(--ink-text); background: var(--ink-wash); } }
+#theater:active { filter: brightness(.9); }
+@container (max-width: 640px) { html:not(.theater) #theater { left: 6px; padding-inline: 7px; font-size: 13px; line-height: 1.2; text-align: left; } html:not(.theater) #theater svg { display: none; } }
+@container (max-width: 540px) { html:not(.theater) #theater { width: 70px; top: 6px; padding-block: 4px; } }   /* the narrowest tables: two short lines */
+:root.theater body :is(header, #trying, #side, #match, #version) { display: none; }
+:root.theater main#play { --bar: 0px; grid-template: none; width: min(820px, 100%); margin-block: 16px; }
+:root.theater main #table { --cap: 84px; --around: calc(300px + var(--taller, 0px)); grid-area: auto; border-left: 0; border-right: 0; padding-top: max(16px, calc((100dvh - var(--around) - 6 * (var(--cap) + var(--row-gap))) / 2)); }   /* in a tall window the game sits in the middle */
+:root.theater .boss #table { padding-top: max(52px, calc((100dvh - var(--around) - 6 * (var(--cap) + var(--row-gap))) / 2)); }   /* the rule goes below the button */
+.theater .boss { --twist: 67px; }
+.theater .boss.two { --twist: 87px; }
+.theater #board { --size: clamp(26px, calc((100dvh - var(--around) - var(--twist, 0px)) / var(--rows, 6) - var(--row-gap)), var(--cap)); }
+/* The change: the top bar leaves upward, the notes sideways, and the game moves into their place */
+.moving header { view-transition-name: top-bar; }
+.moving #side { view-transition-name: notes; }
+.moving #table { view-transition-name: table; }
+.moving #board { view-transition-name: board; }
+.moving #keys { view-transition-name: keys; }
+.moving #theater { view-transition-name: theater; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-old(top-bar) { animation: leave-up .3s ease-in both; }
+::view-transition-new(top-bar) { animation: leave-up .45s ease-in reverse both; }
+::view-transition-old(notes) { animation: leave-side .3s ease-in both; }
+::view-transition-new(notes) { animation: leave-side .45s ease-in reverse both; }
+@keyframes leave-up { to { translate: 0 -50px; opacity: 0; } }
+@keyframes leave-side { to { translate: var(--away, -90px) 0; opacity: 0; } }
 /* How to play: the button sits in the match row, beside the crown it explains. Its extra height hangs outside the row, or the board gets smaller. */
 #how { position: absolute; right: 8px; margin: -8px 0; padding: 8px 10px; font-size: 14px; color: var(--ink-text); text-decoration: underline 1.5px; text-underline-offset: 3px; }
 @media (hover: hover) { #how:hover { background: var(--ink-wash); } }   /* on a phone it would stay after a tap */
@@ -359,6 +389,7 @@ button:disabled .price svg { fill: var(--muted); }
 .color-key .no { background: var(--no); color: var(--no-text); }
 footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 15px; }
 #unsaved { position: fixed; inset: auto 0 0; padding: 8px 16px; text-align: center; background: var(--red-fill); color: #fff; }
+.theater #unsaved { position: sticky; }   /* below the button at the end of the page, or it covers the only way back */
 
 @media (max-width: 1100px) {
   #xp-text span { display: none; }
@@ -415,6 +446,14 @@ footer { display: flex; align-items: center; justify-content: flex-end; flex-wra
   .big .question .sticker { width: 64px; height: 64px; }
   .picks, .picks.of-4 { grid-template-columns: 1fr; gap: 8px; }
   .boss.two { --twist: 91px; }
+  #theater, html:not(.theater) #theater { position: static; width: auto; min-height: 44px; margin-bottom: -8px; padding: 0 14px; font-size: 14px; }
+  html:not(.theater) #theater svg { display: block; }
+  :root.theater main#play { margin-block: 0; }
+  :root.theater main #table { --cap: min(64px, (100vw - 24px) / 5 - var(--gap)); --around: 340px; padding-bottom: 16px; }
+  :root.theater main #table:has(.tag) { --cap: 48px; }   /* room for the note beside the row */
+  :root.theater .boss #table { padding-top: max(12px, calc((100dvh - var(--around) - 6 * (var(--cap) + var(--row-gap))) / 2)); }
+  .theater .boss { --twist: 51px; }
+  .theater .boss.two { --twist: 91px; }
   .pick kbd { display: none; }
   #board { --size: clamp(26px, calc((100dvh - 448px - var(--bar, 0px) - var(--twist, 0px)) / var(--rows, 6) - var(--row-gap)), 58px); }
   #board .tag { left: calc(50% + var(--wide) / 2 + 5px); width: 52px; white-space: normal; line-height: 1.15; }

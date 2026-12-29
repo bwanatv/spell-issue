@@ -19,7 +19,7 @@
     strip.setAttribute('aria-hidden', 'true');
     return [
       ['What do I do?', '', [
-        make('p', '', `Find the hidden five-letter word, normally in ${RULES.rows} guesses. No clock.`), key]],
+        make('p', '', `Find the hidden five-letter word, normally in ${RULES.rows} guesses. No clock. Theater mode hides all but the rows and the keyboard.`), key]],
       ['What is a boss word?', sticker('strict'), [
         make('p', '', [strong(bosses.length > 1 ? `Words ${bosses.join(' and ')} of every match, marked with a crown.` : 'The last word of every match, marked with a crown.'), ` A match is ${RULES.matchWords} words, with a bonus to pick in between.`]), strip,
         make('p', '', `It is still a hidden word, but with ${twists}, such as one row less or your Help skills turned off. You see it coming, so you can plan for it.`),

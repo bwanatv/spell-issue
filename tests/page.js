@@ -1,5 +1,5 @@
 // Plays the real page in a hidden browser with an empty profile (your own save is not touched) and takes screenshots.
-// Run: node tests/page.js [folder for the screenshots] [--sound] [--help-only | --progress-only | --rest]. Those three together are the whole test and can run side by side. Silent unless --sound is given; the sounds are checked either way.
+// Run: node tests/page.js [folder for the screenshots] [--sound] [--help-only | --progress-only | --theater-only | --rest]. Those four together are the whole test and can run side by side. Silent unless --sound is given; the sounds are checked either way.
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
 const { spawn } = require('child_process');
@@ -178,6 +178,65 @@ async function main() {
     await word(await answer()); await wait(550); await click('How to play'); await key('1'); await key('Escape'); assert.equal(await run('save.match.offer.length'), 3, 'nor does it pick a bonus');
     const helpText = issue => run(`save.progress.issue = ${issue}; $('how').click(); $('help').close(); $('help').textContent + $('help').querySelectorAll('.strip svg').length`);
     assert.match(await helpText(3), /Words 3 and 5 of every match.*2$/s); assert.match(await helpText(4), /two twists/); assert.match(await run(`save.progress.perks = PERKS.map(x => x.id); $('how').click(); $('help').close(); save.progress.perks = []; $('help').textContent`), /start over as Issue No\. 5 with all your perks\. You need/); assert.match(await helpText(1), /The last word of every match.*1$/s);
+    // Theater mode: only the rows and the keyboard, until it is pressed again
+    const theaterTests = async () => {
+      const seen = () => run(`['header', '#side', '#match', '#version', '#board', '#keys', '#theater'].filter(q => { const x = document.querySelector(q); return x.getClientRects().length || x.firstElementChild?.getClientRects().length; }).join()`), all = 'header,#side,#match,#version,#board,#keys,#theater', few = '#board,#keys,#theater';
+      const start = (twists = []) => run(`save.match = newMatch(7); Object.assign(save.match, { twists: [[], [], [], [], ${JSON.stringify(twists)}], bonuses: ['ec', 'ir'], words: Array(${twists.length ? 4 : 2}).fill({ word: 'crown', how: 'solved', guesses: 2, xp: 300, ink: 10 }) }); save.progress.equipped = []; save.round = dealWord(book, save.progress, save.match, 11); summary = false; typed = ''; save.write(); show('play')`);
+      const press = async () => { await run(`$('theater').click()`); await wait(700); }, still = () => run(`document.documentElement.classList.contains('moving')`);
+      await start(); assert.equal(await seen(), all, 'off at first');
+      await click('Theater mode', 2); await wait(700); assert.equal(await seen(), few, 'a double click is one click'); assert.equal(await still(), false); assert.equal(await run('document.activeElement.id'), '', 'Enter still sends the guess');
+      await load(); assert.equal(await seen(), few, 'remembered');
+      for (const name of ['skills', 'themes', 'goals']) { await run(`show('${name}')`); assert(await run(`!!document.querySelector('header').offsetHeight`), name); } await run(`show('play')`); assert.equal(await seen(), few);
+      await word('zzzzz'); assert(await run(`$('message').offsetHeight > 0 && $('message').textContent.length > 0`), 'a refused guess says why'); for (let i = 0; i < 5; i++) await key('Backspace');
+      await word(await answer()); assert.equal(await seen(), '#board,#theater', 'the result too'); await shot('46-theater-result', true); await wait(550); await key('1'); assert.equal(await seen(), few, 'and the next word');
+      await press(); assert.equal(await seen(), all, 'pressed again: everything is back');
+      await run(`$('theater').click(); $('theater').click()`); await wait(1200); assert.deepEqual([await seen(), await still()], [all, false], 'two quick ones');
+      await run(`localStorage.setItem('spell-issue-theater', 'on'); dispatchEvent(new StorageEvent('storage', { key: 'spell-issue-theater' }))`); assert.equal(await seen(), few, 'another tab');
+      await run(`save.newer = true; draw()`); assert(await run(`!!document.querySelector('header').offsetHeight`), 'a newer version stopped the page'); await load(); await press();
+      // Real clicks during the fade: a letter, and the button itself
+      const tap = async q => { const p = await run(`(() => { const r = document.querySelector('${q}').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`); for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: 1 }); };
+      for (const [w, h] of [[1280, 800], [390, 844]]) for (const pause of [60, 200, 350]) {
+        await size(w, h); await run(`typed = ''; draw(); scrollTo(0, 0); $('theater').scrollIntoView({ block: 'nearest' })`); await wait(60); const name = `${w}, ${pause} ms`, was = await run('theater');
+        await tap('#theater'); await wait(pause); assert(await still(), `${name}: still fading`); const hit = await run(`[...document.querySelectorAll('#keys button')].find(b => b.textContent.trim().toLowerCase().startsWith('g')).id = 'test-key'`); await tap('#' + hit);
+        await wait(50); assert.equal(await run('typed'), 'g', `${name}: a letter tapped during the fade, once`); await wait(700);
+        await tap('#theater'); await wait(pause); await tap('#theater'); await wait(900); assert.deepEqual([await run('theater'), await still()], [!was, false], `${name}: the button pressed again during the fade`);
+      }
+      // A double tap on it is one press: whatever slides under the finger stays untouched, a bonus most of all. And a press that slides off a key types nothing.
+      const twice = async pause => { const p = await run(`(() => { $('theater').scrollIntoView({ block: 'nearest' }); const r = $('theater').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`); for (const n of [1, 2]) { for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: n }); if (n === 1) await wait(pause); } await wait(900); };
+      for (const bonus of [false, true]) for (const [w, h] of [[1280, 800], [390, 844], [360, 640], [375, 667], [412, 915], [320, 568], [667, 375]]) for (const pause of [80, 150, 300]) for (const on of [false, true]) {
+        await size(w, h); await start(); if (bonus) { await run(`typed = save.round.answer; press('enter'); draw()`); await wait(60); assert.equal(await run('save.match.offer.length'), 3); }
+        await run(`theater !== ${on} && switchTheater()`); await wait(600); await run('scrollTo(0, 0)'); const now = () => run('[typed, screenName, save.match.offer.join(), save.match.bonuses.join(), save.round.answer].join("|")'), before = await now();
+        await twice(pause); assert.deepEqual([await now(), await run('theater')], [before, !on], `${w}, ${pause} ms, ${bonus ? 'bonus' : 'word'}, ${on ? 'off' : 'on'}: a double tap presses nothing else`);
+      }
+      await size(390, 844); await start(); await run('theater && switchTheater()'); await wait(700); await tap('#theater'); await wait(150);
+      const [from, to] = await run(`['g', 'p'].map(k => { const r = document.querySelector('#keys [data-key=' + k + ']').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })`);
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...from, button: 'left', clickCount: 1 }); await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...to, button: 'left', clickCount: 1 }); await wait(700); assert.equal(await run('typed'), '', 'slid off the key');
+      await run(`typed = ''; if (theater) switchTheater(); draw()`); await wait(700); await size(1280, 800); await start();
+      // With the keyboard: Enter on the button, then a word and Enter
+      await run(`$('theater').focus()`); await key('Enter'); await wait(700); assert.equal(await seen(), few, 'with the keyboard'); const rows = await run('save.round.rows.length'); await word(await missWord()); assert.deepEqual([await run('save.round.rows.length'), await seen()], [rows + 1, few], 'Enter sends the guess'); await key('Enter'); await wait(700); assert.equal(await seen(), all, 'with nothing typed Enter presses the button'); await run('document.activeElement.blur()');
+      // The first picture of a page that opens with it on, and no storage at all
+      await press(); const early = (await send('Page.addScriptToEvaluateOnNewDocument', { source: `new MutationObserver((_, o) => { if (document.body) { window.early = document.documentElement.classList.contains('theater') && typeof save === 'undefined'; o.disconnect(); } }).observe(document, { childList: true, subtree: true });` })).result.identifier;
+      await load(); assert.equal(await run('early'), true, 'on before the game starts, so the top bar never shows'); await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: early }); await press();
+      const blocked = (await send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } });` })).result.identifier; await load();
+      for (const [w, h] of [[667, 375], [320, 568], [1280, 800], [1280, 500]]) {
+        await size(w, h); await run('theater || switchTheater()'); await wait(700); await run('scrollTo(0, document.documentElement.scrollHeight)'); await wait(60);
+        assert.deepEqual(await run(`(() => { const b = $('theater').getBoundingClientRect(), u = $('unsaved').getBoundingClientRect(); return [u.height > 0, u.top >= b.bottom || innerWidth > 760, u.bottom <= innerHeight + 1]; })()`), [true, true, true], `${w} x ${h}: the warning keeps off the button`); await shot(`48-theater-blocked-${w}`);
+        if (w > 760) await run('scrollTo(0, 0)'); await tap('#theater'); await wait(700); assert.equal(await run('theater'), false, `${w} x ${h}: a real click gets out`);
+      }
+      await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: blocked }); await size(1280, 800); await load();
+      const at = () => run(`(() => { const box = q => document.querySelector(q).getBoundingClientRect(), b = box('#theater'), k = box('#keys'), d = box('#board .row div'), l = box('#board .row div:last-child'); return { width: d.width, below: b.top - k.bottom, high: b.height, clear: b.right <= d.left, end: Math.max(k.bottom, innerWidth <= 760 ? b.bottom : 0) <= innerHeight, middle: Math.abs((d.left + l.right) / 2 - document.documentElement.clientWidth / 2) < 2, row: b.right <= box('#match strong').left, match: $('match').offsetHeight, twist: $('twist').hidden || innerWidth <= 760 || box('#twist').top >= b.bottom }; })()`);
+      for (const id of ['sheet', 'chalk', 'plan', 'type', 'news', 'coin']) for (const mode of ['light', 'dark']) for (const [w, h] of [[1920, 1080], [1280, 800], [1021, 800], [900, 700], [770, 700], [390, 844], [360, 640]]) {
+        await start(); await device(mode); await size(w, h); await run(`save.progress.looks = LOOKS.slice(1).map(l => l.id); wearLook('${id}'); draw(); scrollTo(0, 0)`); await wait(60); const name = `${id} ${mode} ${w}`;
+        const off = await at(); if (w > 760) assert(off.row && off.clear && off.match < 30, `${name}: the button fits in the match row`); else assert(off.below >= 6 && off.high >= 44, `${name}: the button keeps away from the keys`);
+        await press(); const on = await at();
+        assert(on.width >= off.width && on.end && on.middle, `${name}: as big as before, in the window and in the middle ${JSON.stringify([off, on])}`); if (w > 760) assert(on.clear, `${name}: the button is clear of the rows`); else assert(on.below >= 6 && on.high >= 44, name);
+        await shot(`45-theater-${id}-${mode}-${w}`);
+        if (mode === 'light') { await start(['strict', 'short']); const boss = await at(); assert(boss.end && boss.twist, `${name}: a boss word ${JSON.stringify(boss)}`); await shot(`47-theater-boss-${id}-${w}`); }
+        await press();
+      }
+      await run(`wearLook('sheet'); localStorage.clear(); readTheme(); readTheater(); Object.assign(save, { progress: newProgress(), round: null, match: null }); save.read(); nextRound()`); await device('light'); await size(1280, 800);
+    };
+    if (args.includes('--theater-only')) { await theaterTests(); assert.deepEqual(errors, []); console.log('Theater mode passed. Screenshots:', out); await send('Browser.close'); return; }
     const rest = args.includes('--rest');   // without what the other two check
     if (!rest) for (const id of ['sheet', 'chalk', 'plan', 'type', 'news', 'coin']) for (const mode of ['light', 'dark']) for (const [w, h] of [[1280, 800], [1280, 620], [900, 700], [390, 844], [360, 640]]) {
       await device(mode); await size(w, h); await run(`save.progress.looks = LOOKS.slice(1).map(l => l.id); wearLook('${id}'); save.match = newMatch(7); Object.assign(save.match, { twists: [[], [], [], [], ['short']], words: Array(4).fill({ word: 'crown', how: 'solved', guesses: 2, xp: 300, ink: 10 }) }); save.round = dealWord(book, save.progress, save.match, 11); draw(); scrollTo(0, 0)`);
@@ -447,7 +506,7 @@ async function main() {
     await size(360, 740); await click('Themes'); await shot('22-phone-themes', true);
     await run(`save.progress.looks = ['plan']; save.progress.ink = 120; wearLook('sheet'); draw()`); await shot('23-phone-short-of-ink', true);
     if (process.env.KEEP_HTML) fs.writeFileSync(process.env.KEEP_HTML, await run(`document.documentElement.outerHTML.replace(/<script[^]*?<\\/script>/g, '').replace('<head>', '<head><base href="' + location.href + '">')`));
-    if (!rest) await progressTests();
+    if (!rest) { await theaterTests(); await progressTests(); }
     assert.deepEqual(errors, []);
     console.log(rest ? 'The rest passed.' : 'Page test passed.', 'Screenshots:', out);
     await send('Browser.close');

@@ -1,4 +1,4 @@
-// The theme (called "look" in the code) and light or dark. Loaded in the head, so the page never flashes the wrong one.
+// The theme (called "look" in the code), light or dark, and theater mode. Loaded in the head, so the page never flashes the wrong one.
 // Light or dark follows the device until the player picks. app.js checks that a look is bought.
 'use strict';
 
@@ -29,11 +29,46 @@ function setTheme() {
     : 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z');
 }
 
+// Theater mode: only the rows and the keyboard. The class hides the rest (style.css), on the Play page only.
+const THEATER_KEY = 'spell-issue-theater', page = document.documentElement;
+let theater = false, playing = true, moving = null, aimed = null, pressedAt = [-99, -99];   // the page always opens on Play
+function readTheater() { try { theater = localStorage.getItem(THEATER_KEY) === 'on'; } catch { /* blocked: off until it is pressed */ } showTheater(playing); }
+function showTheater(onPlay) {
+  playing = onPlay;
+  page.classList.toggle('theater', theater && playing);
+  document.getElementById('theater')?.setAttribute('aria-pressed', theater);
+}
+function switchTheater() {
+  const flip = () => { theater = !theater; try { localStorage.setItem(THEATER_KEY, theater ? 'on' : 'off'); } catch { /* see readTheater */ } showTheater(playing); scrollTo(0, 0); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();   // no fade, same result
+  page.classList.add('moving');
+  const tiles = [...document.querySelectorAll('#board .row div')];   // each one grows by itself, or every letter is seen twice on the way
+  tiles.forEach((x, i) => { x.style.viewTransitionName = 'tile-' + i; });
+  const mine = moving = document.startViewTransition(flip);
+  mine.ready.catch(() => { /* a hidden tab: it changes without the fade */ });
+  mine.finished.finally(() => { if (moving !== mine) return; page.classList.remove('moving'); for (const x of tiles) x.style.viewTransitionName = ''; });
+}
+
+// During the fade the browser gives a tap to the page, not to the button under the finger. So we find that button and press it.
+// Only the keyboard and Theater mode itself: a bonus or a page that slides under a double tap must never be picked.
+const under = (b, e) => { const r = b.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom; };
+addEventListener('pointerdown', e => {
+  const lost = e.target === page && page.classList.contains('moving') && !document.querySelector('dialog[open]');
+  aimed = lost ? [...document.querySelectorAll('#keys button, #theater')].find(b => under(b, e)) : null;
+}, true);
+addEventListener('click', e => {
+  const b = aimed, real = e.target.closest?.('button'), again = Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) < 24; aimed = null;
+  if (e.detail && (real || b)?.id === 'theater') pressedAt = [e.clientX, e.clientY];
+  if (b && !real && under(b, e) && (b.id === 'theater' ? e.detail < 2 : !again)) b.click();   // the second half of a double tap on Theater mode types nothing
+}, true);
+
 readTheme();
+readTheater();
 deviceDark.addEventListener('change', setTheme);
-addEventListener('storage', e => { if ([THEME_KEY, LOOK_KEY, null].includes(e.key)) readTheme(); });
+addEventListener('storage', e => { if ([THEME_KEY, LOOK_KEY, null].includes(e.key)) readTheme(); if ([THEATER_KEY, null].includes(e.key)) readTheater(); });
 addEventListener('DOMContentLoaded', () => {
   setTheme();
+  document.getElementById('theater').addEventListener('click', e => { if (e.detail < 2) switchTheater(); });
   document.getElementById('theme').addEventListener('click', () => {
     pickedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(THEME_KEY, pickedTheme); } catch { /* see readTheme */ }

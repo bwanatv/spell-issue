@@ -196,6 +196,8 @@
   :root[data-look=plan] #match { padding: 2px 12px; }
   :root[data-look=plan] #panel { padding-bottom: 16px; }
 
+  :root:is([data-look=chalk], [data-look=plan]) { --away: 90px; }   /* theater mode: the notes leave to the right */
+
   /* Type Cast: only the page is paper, the notes lie on the desk */
   :root[data-look=type] #play { background: none; box-shadow: none; }
   :root[data-look=type] #table { background: var(--paper); border: 0; box-shadow: var(--lift); }
@@ -204,6 +206,7 @@
 @media (min-width: 761px) and (min-height: 700px) {
   /* Front Page: the name across the top */
   :root[data-look=news] { --taller: 68px; }
+  :root.theater[data-look=news] { --taller: 0px; }
   :root[data-look=news] header { padding-top: 6px; row-gap: 6px; }
   :root[data-look=news] h1 { flex: 1 0 100%; padding-bottom: 10px; font-size: 44px; line-height: 1.1; text-align: center; border-bottom: 4px double var(--line); }
 }

@@ -117,6 +117,7 @@ function press(key) {
 // ---------- drawing ----------
 // A newer version of the game has saved: this page stops, or it would take away what that one added
 function drawUpdated() {
+  showTheater(false);
   for (const el of [$('play'), $('skills'), $('themes'), $('goals'), $('reissue'), $('trying'), $('unsaved'), $('standing'), document.querySelector('nav')]) el.hidden = true;
   if ($('help').open) $('help').close();
   Confetti.clear();
@@ -128,6 +129,7 @@ function draw() {
   drawStanding();
   if (screenName === 'play') drawPlay(); else if (screenName === 'skills') drawSkills(); else if (screenName === 'themes') drawThemes(); else if (screenName === 'goals') drawGoals(); else drawReissue();
   drawTrying();
+  showTheater(screenName === 'play');
   $('unsaved').hidden = save.works;
 }
 
@@ -623,7 +625,7 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || screenName !== 'play') return;
   const key = e.key === 'Enter' ? 'enter' : e.key === 'Backspace' ? 'back' : /^[a-z1-4]$/i.test(e.key) ? e.key.toLowerCase() : null;
   if (!key || (e.repeat && key !== 'back')) return;
-  if (key === 'enter' && e.target.closest?.('button')) return;   // the focused button takes it
+  if (key === 'enter' && e.target.closest?.('button') && !(typed && e.target.id === 'theater')) return;   // the focused button takes it, but after Theater mode people type on
   e.preventDefault();
   press(key);
 });

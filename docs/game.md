@@ -54,6 +54,14 @@ A school spelling sheet on a desk: Bwana blue ink, a red pen for mistakes (the s
 - The theme in use is kept under `spell-issue-look`, because it has to be known before the page is drawn. Which ones are owned is in the save, and `app.js` falls back to the free one.
 - Text on any color needs a contrast of at least 4.5 to 1, in both lists.
 
+## Theater mode
+A button at the top left of the table (below the keyboard on phones) hides everything but the rows and the keyboard; pressing it again brings it all back. Free and off by default.
+- **It stays on until it is pressed again**, also at the result and the bonus. Other pages always show the top bar, or there is no way back to the game.
+- **Still shown:** the rule of a boss word and the messages, because without them a refused guess makes no sense. Hidden with the notes: what Word Scan found, and Give up.
+- `theme.js` keeps the pick under `spell-issue-theater`, apart from the save, and puts `.theater` on `<html>`. `app.js` calls `showTheater` with whether the Play page is open.
+- **The fade is a view transition** (`.moving`). A browser without it, or a device that asks for less motion, changes at once. While it fades, the browser gives taps to `<html>`, even with `pointer-events: none`, so `theme.js` presses the key under the finger itself. Only the keyboard and Theater mode: the layout has moved, so the second half of a double tap would pick a bonus (`b.click()` has `detail` 0 and passes the double-click guards). Test that with real clicks, not `.click()`.
+- **The tiles grow into the free room** (`--cap`, `--around`). `node tests/page.js [folder] --theater-only` checks every theme and size.
+
 ## Art
 Stickers with a white edge, drawn by us and then enhanced with Kling AI. One transparent `.webp` each in `art/`, named after the id of the skill, bonus or boss, plus `ink`, `crown`, `reroll` and the ink bottle's moods (`happy`, `sad`, `trophy`, `sleep`). `sticker(name, className)` in `app.js` places one.
 - **A new skill, bonus or boss needs a sticker with its id**, or the page shows a broken picture.
@@ -80,5 +88,5 @@ Falls when a boss word is solved, whichever word of the match it is. All of it i
 ## Tests
 - `node tests/test.js`: the rules, saving, and 400 random rounds that check the fair-play rules (about 20 seconds).
 - `node tests/page.js [folder] --progress-only` checks just "Your progress" and the newer-save message (under a minute).
-- **Quicker:** run `page.js` three times at once, with `--help-only`, `--progress-only` and `--rest`, each with its own folder. Together they are the whole test.
+- **Quicker:** run `page.js` four times at once, with `--help-only`, `--progress-only`, `--theater-only` and `--rest`, each with its own folder. Together they are the whole test.
 - `node tests/page.js [folder]`: plays the real page in a hidden Chrome or Edge with an empty profile, so your own save is not touched, and writes screenshots. Another browser of that family: put its path in `BROWSER_PATH`. It is silent; add `--sound` only when working on the sounds.

@@ -31,7 +31,7 @@ function setTheme() {
 
 // Theater mode: only the rows and the keyboard. The class hides the rest (style.css), on the Play page only.
 const THEATER_KEY = 'spell-issue-theater', page = document.documentElement;
-let theater = false, playing = true, moving = null, aimed = null, pressedAt = [-99, -99];   // the page always opens on Play
+let theater = false, playing = true, moving = null, aimed = null, pressedAt = [-99, -99, 0];   // the page always opens on Play
 function readTheater() { try { theater = localStorage.getItem(THEATER_KEY) === 'on'; } catch { /* blocked: off until it is pressed */ } showTheater(playing); }
 function showTheater(onPlay) {
   playing = onPlay;
@@ -57,8 +57,9 @@ addEventListener('pointerdown', e => {
   aimed = lost ? [...document.querySelectorAll('#keys button, #theater')].find(b => under(b, e)) : null;
 }, true);
 addEventListener('click', e => {
-  const b = aimed, real = e.target.closest?.('button'), again = Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) < 24; aimed = null;
-  if (e.detail && (real || b)?.id === 'theater') pressedAt = [e.clientX, e.clientY];
+  const b = aimed, real = e.target.closest?.('button'), again = e.timeStamp - pressedAt[2] < 700 && Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) < 24; aimed = null;
+  if (e.detail && (real || b)?.id === 'theater') pressedAt = [e.clientX, e.clientY, e.timeStamp];
+  else if (e.detail && real && again) { e.stopPropagation(); e.preventDefault(); real.blur(); return; }   // a slow double tap: the fade is over, and another button is there now
   if (b && !real && under(b, e) && (b.id === 'theater' ? e.detail < 2 : !again)) b.click();   // the second half of a double tap on Theater mode types nothing
 }, true);
 

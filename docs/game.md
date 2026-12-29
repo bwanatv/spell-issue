@@ -59,8 +59,11 @@ A button at the top left of the table (below the keyboard on phones) hides every
 - **It stays on until it is pressed again**, also at the result and the bonus. Other pages always show the top bar, or there is no way back to the game.
 - **Still shown:** the rule of a boss word and the messages, because without them a refused guess makes no sense. Hidden with the notes: what Word Scan found, and Give up.
 - `theme.js` keeps the pick under `spell-issue-theater`, apart from the save, and puts `.theater` on `<html>`. `app.js` calls `showTheater` with whether the Play page is open.
-- **The fade is a view transition** (`.moving`). A browser without it, or a device that asks for less motion, changes at once. While it fades, the browser gives taps to `<html>`, even with `pointer-events: none`, so `theme.js` presses the key under the finger itself. Only the keyboard and Theater mode: the layout has moved, so the second half of a double tap would pick a bonus (`b.click()` has `detail` 0 and passes the double-click guards). Test that with real clicks, not `.click()`.
+- **The fade is a view transition** (`.moving`). A browser without it, or a device that asks for less motion, changes at once. While it fades, the browser gives taps to `<html>`, even with `pointer-events: none`, so `theme.js` presses the key under the finger itself. Only the keyboard and Theater mode: the layout has moved, so the second half of a double tap would pick a bonus (`b.click()` has `detail` 0 and passes the double-click guards). For 0.7 seconds a tap on the same spot presses nothing but Theater mode, also after the fade. Test that with real clicks, not `.click()`.
 - **The tiles grow into the free room** (`--cap`, `--around`). `node tests/page.js [folder] --theater-only` checks every theme and size.
+
+## Del
+Held on the screen it starts to repeat after 0.4 seconds, a letter every 0.07 (`holding` in `app.js`). The click when the finger lifts doesn't count as one more.
 
 ## Art
 Stickers with a white edge, drawn by us and then enhanced with Kling AI. One transparent `.webp` each in `art/`, named after the id of the skill, bonus or boss, plus `ink`, `crown`, `reroll` and the ink bottle's moods (`happy`, `sad`, `trophy`, `sleep`). `sticker(name, className)` in `app.js` places one.

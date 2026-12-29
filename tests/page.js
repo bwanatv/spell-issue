@@ -184,6 +184,20 @@ async function main() {
       const start = (twists = []) => run(`save.match = newMatch(7); Object.assign(save.match, { twists: [[], [], [], [], ${JSON.stringify(twists)}], bonuses: ['ec', 'ir'], words: Array(${twists.length ? 4 : 2}).fill({ word: 'crown', how: 'solved', guesses: 2, xp: 300, ink: 10 }) }); save.progress.equipped = []; save.round = dealWord(book, save.progress, save.match, 11); summary = false; typed = ''; save.write(); show('play')`);
       const press = async () => { await run(`$('theater').click()`); await wait(700); }, still = () => run(`document.documentElement.classList.contains('moving')`);
       await start(); assert.equal(await seen(), all, 'off at first');
+      // Del on the screen: a tap takes one letter, holding it the whole word, and it stops when let go. With a mouse and with a finger.
+      await size(390, 844); await run('scrollTo(0, 0)');
+      for (const finger of [false, true]) {
+        const how = finger ? 'finger' : 'mouse', p = await run(`(() => { const r = document.querySelector('#keys [data-key=back]').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+        const down = () => finger ? send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] }) : send('Input.dispatchMouseEvent', { type: 'mousePressed', ...p, button: 'left', clickCount: 1 });
+        const up = () => finger ? send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) : send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...p, button: 'left', clickCount: 1 });
+        const left = async (text, ms) => { await run(`typed = '${text}'; draw()`); await down(); await wait(ms); await up(); await wait(400); return run('typed'); };
+        assert.equal(await left('crane', 40), 'cran', `${how}: a tap takes one letter`);
+        const some = await left('crane', 480); assert(some.length > 0 && some.length < 5, `${how}: it stops when let go (${some})`);
+        assert.equal(await left('crane', 1100), '', `${how}: holding takes the word`);
+        assert.equal(await left('crane', 40), 'cran', `${how}: and a tap after it counts again`);
+        await run(`typed = 'crane'; draw()`); await down(); await wait(100); await run(`dispatchEvent(new PointerEvent('pointercancel'))`); await wait(700); assert.equal(await run('typed'), 'crane', `${how}: taken over by the browser`); await up(); await wait(100);
+      }
+      await run(`typed = ''; draw()`); await size(1280, 800);
       await click('Theater mode', 2); await wait(700); assert.equal(await seen(), few, 'a double click is one click'); assert.equal(await still(), false); assert.equal(await run('document.activeElement.id'), '', 'Enter still sends the guess');
       await load(); assert.equal(await seen(), few, 'remembered');
       for (const name of ['skills', 'themes', 'goals']) { await run(`show('${name}')`); assert(await run(`!!document.querySelector('header').offsetHeight`), name); } await run(`show('play')`); assert.equal(await seen(), few);
@@ -202,8 +216,8 @@ async function main() {
         await tap('#theater'); await wait(pause); await tap('#theater'); await wait(900); assert.deepEqual([await run('theater'), await still()], [!was, false], `${name}: the button pressed again during the fade`);
       }
       // A double tap on it is one press: whatever slides under the finger stays untouched, a bonus most of all. And a press that slides off a key types nothing.
-      const twice = async pause => { const p = await run(`(() => { $('theater').scrollIntoView({ block: 'nearest' }); const r = $('theater').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`); for (const n of [1, 2]) { for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: n }); if (n === 1) await wait(pause); } await wait(900); };
-      for (const bonus of [false, true]) for (const [w, h] of [[1280, 800], [390, 844], [360, 640], [375, 667], [412, 915], [320, 568], [667, 375]]) for (const pause of [80, 150, 300]) for (const on of [false, true]) {
+      const twice = async pause => { const p = await run(`(() => { $('theater').scrollIntoView({ block: 'nearest' }); const r = $('theater').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`); for (const n of [1, 2]) { for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: pause > 400 ? 1 : n }); if (n === 1) await wait(pause); } await wait(900); };
+      for (const bonus of [false, true]) for (const [w, h] of [[1280, 800], [390, 844], [360, 640], [375, 667], [412, 915], [320, 568], [667, 375]]) for (const pause of [80, 150, 300, 480, 550]) for (const on of [false, true]) {
         await size(w, h); await start(); if (bonus) { await run(`typed = save.round.answer; press('enter'); draw()`); await wait(60); assert.equal(await run('save.match.offer.length'), 3); }
         await run(`theater !== ${on} && switchTheater()`); await wait(600); await run('scrollTo(0, 0)'); const now = () => run('[typed, screenName, save.match.offer.join(), save.match.bonuses.join(), save.round.answer].join("|")'), before = await now();
         await twice(pause); assert.deepEqual([await now(), await run('theater')], [before, !on], `${w}, ${pause} ms, ${bonus ? 'bonus' : 'word'}, ${on ? 'off' : 'on'}: a double tap presses nothing else`);

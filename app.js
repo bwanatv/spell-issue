@@ -586,7 +586,21 @@ for (const line of ['qwertyuiop', 'asdfghjkl', '>zxcvbnm<']) {
     b.dataset.key = c === '>' ? 'enter' : c === '<' ? 'back' : c;
   }
 }
-$('keys').addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.key); });
+// Del repeats while it is held, like on a real keyboard
+let holding = 0, held = false;
+const letGo = () => { clearTimeout(holding); holding = 0; };
+addEventListener('pointerdown', e => {
+  letGo(); held = false;
+  if (e.button || e.target.closest?.('button')?.dataset.key !== 'back') return;
+  const more = () => { held = true; press('back'); holding = typed ? setTimeout(more, 70) : 0; };
+  holding = setTimeout(more, 400);
+});
+for (const type of ['pointerup', 'pointercancel', 'blur']) addEventListener(type, letGo);
+$('keys').addEventListener('contextmenu', e => { if (holding || held) e.preventDefault(); });   // what a long press opens on some phones
+$('keys').addEventListener('click', e => {
+  const b = e.target.closest('button'), after = held && e.detail; held = false;
+  if (b && !(after && b.dataset.key === 'back')) press(b.dataset.key);   // the click at the end of a hold is not one more letter
+});
 $('tab-play').addEventListener('click', () => show('play'));
 $('tab-skills').addEventListener('click', () => show('skills'));
 $('tab-themes').addEventListener('click', () => show('themes'));

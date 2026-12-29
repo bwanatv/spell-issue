@@ -138,7 +138,7 @@ main { flex: 1; width: min(1080px, 100%); margin: 0 auto; background: var(--pape
 @keyframes shake { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
 #message { min-height: 46px; max-width: 540px; display: grid; place-items: center; text-align: center; text-wrap: balance; font-weight: 600; line-height: 1.35; padding: 0 12px; }
 #message.wrongly { color: var(--red); }
-#keys { width: 100%; max-width: 556px; padding: 0 8px; display: grid; gap: 6px; }
+#keys { width: 100%; max-width: 556px; padding: 0 8px; display: grid; gap: 6px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }   /* a held key must not select its letter */
 #keys div { display: flex; gap: 5px; justify-content: center; }
 #keys button { flex: 0 1 47px; height: 50px; padding: 0; background: var(--key); color: var(--key-text); border-radius: var(--key-radius); font-size: 18px; text-transform: uppercase; }
 #keys button:hover:not(.hit, .near, .no, .gone) { background: var(--key-over); }
